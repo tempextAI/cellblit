@@ -1,0 +1,39 @@
+---
+source: tests/imported_demo_visual_snapshots.rs
+expression: extract_drawing_snapshot(&json)
+---
+{
+  "box_samples": [
+    "┌|fg=#74B9FF|bg=#101820",
+    "╔|fg=#FFEAA7|bg=#101820",
+    "╭|fg=#55EFC4|bg=#101820",
+    "┏|fg=#FAB1A0|bg=#101820",
+    "+|fg=#DFE6E9|bg=#101820"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "fill_samples": [
+    "┌|fg=#DFE6E9|bg=#272E32",
+    "f|fg=#FFFFFF|bg=#272E32",
+    "─|fg=#DFE6E9|bg=#272E32"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "line_samples": [
+    "─|fg=#A29BFE|bg=#101820",
+    "│|fg=#FD79A8|bg=#101820",
+    "│|fg=#FD79A8|bg=#101820"
+  ],
+  "non_space_cells": 363,
+  "sample_rows": [
+    "                               Drawing Primitives",
+    "  ┌──────────┐  ╔══════════╗  ╭──────────╮  ┏━━━━━━━━━━┓  +----------+",
+    "    ──────────────────────  Horizontal",
+    "    ┌────────────────────────┐",
+    "    └────────────────────────┘"
+  ]
+}

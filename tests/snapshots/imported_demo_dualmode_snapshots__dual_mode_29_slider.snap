@@ -1,0 +1,50 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "animation_ms": "0",
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 394,
+  "sample_rows": [
+    "   H1 - 1h×100w (0-50)",
+    "   Value: 25.0",
+    "                                       ▐▌",
+    "   Value: 100.0",
+    "                                 ██████████████▌",
+    "   H3 - 1h×80w (animated, sub-cell rendering)",
+    " Local keys: ←/→ Step H1 (1-7 choose) | Q Quit",
+    " Slider Demo - Mouse Click & drag on sliders | R Reset all | 1-7 Focus sliders",
+    " Features: Different ranges, step sizes, orientations & dimensions (1-5 height/w"
+  ],
+  "script": [
+    "4: selected=V1 H1=25.0 H2=100.0 H3=25.00 V1=0.0 V2=0.0 V3=50.0 VA=100.00 changed=1 in 22,21..22,21",
+    "Left x25: selected=V1 H1=25.0 H2=100.0 H3=25.00 V1=-10.0 V2=0.0 V3=50.0 VA=100.00 changed=none",
+    "Right x25: selected=V1 H1=25.0 H2=100.0 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=none",
+    "1: selected=H1 H1=25.0 H2=100.0 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=1 in 22,21..22,21",
+    "Right x60: selected=H1 H1=50.0 H2=100.0 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=5 in 10,4..76,5",
+    "Left x60: selected=H1 H1=0.0 H2=100.0 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=6 in 3,4..76,5",
+    "press 58,13: selected=H1 H1=0.0 H2=148.6 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=148 in 11,10..61,15",
+    "drag 21,13: selected=H1 H1=0.0 H2=23.5 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=155 in 10,10..61,15",
+    "release 21,13: selected=H1 H1=0.0 H2=23.5 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=none",
+    "click 31,37: selected=H1 H1=0.0 H2=23.5 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=none",
+    "click 0,0: selected=H1 H1=0.0 H2=23.5 H3=25.00 V1=10.0 V2=0.0 V3=50.0 VA=100.00 changed=none",
+    "r: selected=H1 H1=25.0 H2=100.0 H3=25.00 V1=0.0 V2=0.0 V3=50.0 VA=50.00 changed=162 in 3,4..47,15"
+  ],
+  "sliders": [
+    "H1 0..50 value=25.0 track=3,5 74x1 thumb_cells=36..37 visible_rows=1",
+    "H2 0..200 value=100.0 track=3,11 74x5 thumb_cells=30..44 visible_rows=5",
+    "H3 0..50 value=25.00 track=3,21 74x1 thumb_cells=36..37 visible_rows=0",
+    "V1 -10..10 value=0.0 track=9,26 1x12 thumb_cells=6..6 visible_rows=0",
+    "V2 -50..50 value=0.0 track=18,26 3x12 thumb_cells=6..6 visible_rows=0",
+    "V3 0..100 value=50.0 track=29,26 5x12 thumb_cells=5..6 visible_rows=0",
+    "VA 0..100 value=100.00 track=43,26 2x10 thumb_cells=9..9 visible_rows=0"
+  ]
+}

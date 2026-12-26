@@ -1,0 +1,37 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "column_widths": [
+    "4",
+    "16",
+    "12",
+    "10",
+    "7"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 768,
+  "sample_rows": [
+    "│  ID│Name            │Role        │  Status  │  Score│",
+    "│   1│Alice Johnson   │Engineer    │  Active  │   98.5│",
+    "│   5│Yūki 田 中        │Researcher  │ Inactive │   76.8│"
+  ],
+  "selected_highlights": [
+    "sel=0 y=3 bg=#FFE66D",
+    "sel=5 y=8 bg=#FFE66D",
+    "sel=9 y=12 bg=#FFE66D"
+  ],
+  "selected_rows": [
+    "1|Alice Johnson|Engineer|Active|98.5",
+    "6|Casey Morgan|Engineer|Active|94.1",
+    "10|Jack Anderson|Intern|Active|71.0"
+  ]
+}

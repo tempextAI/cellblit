@@ -1,0 +1,41 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 12
+  },
+  "drained_after_stop": 1728,
+  "frames_captured": 5568,
+  "frames_dropped": 192,
+  "frames_read": 5568,
+  "frames_rendered": 12,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 293,
+  "overruns": 2,
+  "rejected_after_stop": 0,
+  "sample_rows": [
+    "  Audio Capture — Input Meter and Ring Telemetry",
+    "  PEAK ################################........ 0.800",
+    "  ring ........................................ 0/2048 frames",
+    "  captured=5568 read=5568 dropped=192 overruns=2"
+  ],
+  "telemetry": [
+    "block=0 pushed=480 read=320 peak=0.797 rms=0.451 buffered=160 dropped=0 overruns=0",
+    "block=1 pushed=480 read=320 peak=0.793 rms=0.446 buffered=320 dropped=0 overruns=0",
+    "block=2 pushed=480 read=320 peak=0.800 rms=0.448 buffered=480 dropped=0 overruns=0",
+    "block=3 pushed=480 read=320 peak=0.787 rms=0.436 buffered=640 dropped=0 overruns=0",
+    "block=4 pushed=480 read=320 peak=0.800 rms=0.465 buffered=800 dropped=0 overruns=0",
+    "block=5 pushed=480 read=320 peak=0.779 rms=0.435 buffered=960 dropped=0 overruns=0",
+    "block=6 pushed=480 read=320 peak=0.798 rms=0.454 buffered=1120 dropped=0 overruns=0",
+    "block=7 pushed=480 read=320 peak=0.775 rms=0.444 buffered=1280 dropped=0 overruns=0",
+    "block=8 pushed=480 read=320 peak=0.794 rms=0.434 buffered=1440 dropped=0 overruns=0",
+    "block=9 pushed=480 read=320 peak=0.799 rms=0.468 buffered=1600 dropped=0 overruns=0",
+    "block=10 pushed=448 read=320 peak=0.789 rms=0.432 buffered=1728 dropped=32 overruns=1",
+    "block=11 pushed=320 read=320 peak=0.800 rms=0.457 buffered=1728 dropped=192 overruns=2"
+  ]
+}

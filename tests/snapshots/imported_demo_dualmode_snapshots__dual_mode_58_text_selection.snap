@@ -1,0 +1,33 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "inverted_cells": 215,
+  "non_space_cells": 1047,
+  "sample_rows": [
+    "│ │ This is a paragraph in the first box. │  │ function handleSelection() {  │ │",
+    "│ │ that can be selected independently.   │  │   log(text)                   │ │",
+    "│ │ 世 界 , 你 好 世 界 , 中 文 , 한 글             │  │ }                             │ │",
+    "│ │ ✓ Cross-block selection         │                                          │",
+    "│ Selected 3 lines (192 chars):                                                │",
+    "│  contains multiple lines of text    │  │   let text = selectedText()   │ │   │"
+  ],
+  "selected_chars": 192,
+  "selected_lines": 3,
+  "selected_text": " contains multiple lines of text    │  │   let text = selectedText()   │ │\n│ │ that can be selected independently.   │  │   log(text)                   │ │\n│ │ 世界, 你好世界, 中文, 한글            │  │ }",
+  "selection": {
+    "end_x": 60,
+    "end_y": 6,
+    "start_x": 6,
+    "start_y": 4
+  }
+}

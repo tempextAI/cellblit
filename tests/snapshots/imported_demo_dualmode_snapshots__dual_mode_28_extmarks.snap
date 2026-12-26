@@ -1,0 +1,41 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "extmark_count": 8,
+  "extmark_samples": [
+    "hint line=4 col=8 ▸ \"mutable variable\"",
+    "warning line=8 col=15 ⚠ \"integer division could truncate\"",
+    "info line=8 col=20 ℹ \"type mismatch nearby\"",
+    "info line=9 col=12 ℹ \"redundant closure\"",
+    "info line=14 col=0 ℹ \"missing return type annotation\"",
+    "error line=15 col=15 ✗ \"undefined function 'lerpData'\"",
+    "warning line=16 col=12 ⚠ \"unused variable 'm'\"",
+    "hint line=17 col=37 ▸ \"potential format string issue\""
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "marker_cells": [
+    "line=4 col=8 ch=▸",
+    "line=8 col=15 ch=⚠",
+    "line=8 col=20 ch=ℹ",
+    "line=9 col=12 ch=ℹ",
+    "line=14 col=0 ch=ℹ",
+    "line=15 col=15 ch=✗",
+    "line=16 col=12 ch=⚠",
+    "line=17 col=37 ch=▸"
+  ],
+  "non_space_cells": 639,
+  "sample_rows": [
+    "        ▸um += value;                                         mutable variable",
+    "    let varianc⚠ = dℹta.iter()                 integer divtype mismatch nearby",
+    "    let data = ✗erpData(0.0, 1.0, 10);           undefined function 'lerpData'"
+  ]
+}

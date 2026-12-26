@@ -1,0 +1,270 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "clipping": [
+    "main-title whole",
+    "box-a1 whole",
+    "text-a1 whole",
+    "box-a2 whole",
+    "text-a2 whole",
+    "box-b1 whole",
+    "text-b1 whole",
+    "box-b2 whole",
+    "text-b2 whole",
+    "box-c1 whole",
+    "text-c1 whole",
+    "box-c2 whole",
+    "text-c2 whole",
+    "explanation1 hidden",
+    "explanation2 hidden",
+    "phase-indicator hidden",
+    "zindex-display hidden"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "final_phase_indicator": "Animation Phase: 1/4",
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 253,
+  "phase_walk": [
+    {
+      "changed_cells": 0,
+      "changed_outside_overlaps": 0,
+      "clock_ms": 0,
+      "paint_order": "C, B, A",
+      "phase_indicator": "Animation Phase: 1/4",
+      "rows": [
+        "",
+        "",
+        "          Nested Render Objects & Z-Index Demo",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "               ┌───Parent A (z=100)────┐",
+        "               │                       │",
+        "               │ Child A1 (z=10)       │",
+        "               │                       │",
+        "               │                       │t B (z=50)════╗",
+        "               └───────────────────────┘              ║",
+        "                    └─────────────┘ld B1 (z=20)       ║",
+        "                              ║                       ║",
+        "                              ║                       ║t C (z=20)────╮",
+        "                              ╚═══════════════════════╝              │",
+        "                                   └─────────────┘ld C1 (z=30)       │",
+        "                                             │                       │",
+        "                                             │                       │",
+        "                                             ╰───────────────────────╯",
+        "                                                  └─────────────┘",
+        ""
+      ],
+      "titles": [
+        "Parent A (z=100)",
+        "Parent B (z=50)",
+        "Parent C (z=20)"
+      ],
+      "top_cells": [
+        "(35,13) A '─' #FF44FF on #220044",
+        "(33,14) A '─' #FF88FF on #440044",
+        "(50,17) B '═' #44FF44 on #004422",
+        "(48,18) B '─' #88FF88 on #004400"
+      ],
+      "zindex_display": "Current Z-Indices - A:100, B:50, C:20"
+    },
+    {
+      "changed_cells": 79,
+      "changed_outside_overlaps": 0,
+      "clock_ms": 2000,
+      "paint_order": "B, A, C",
+      "phase_indicator": "Animation Phase: 2/4 - C Group on Top",
+      "rows": [
+        "",
+        "",
+        "          Nested Render Objects & Z-Index Demo",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "               ┌────Parent A (z=50)────┐",
+        "               │                       │",
+        "               │ Child A1 (z=10)       │",
+        "               │                       │",
+        "               │                       │t B (z=20)════╗",
+        "               └───────────────────────┘              ║",
+        "                    └─────────────┘ld B1 (z=20)       ║",
+        "                              ║                       ║",
+        "                              ║              ╭───Parent C (z=100)────╮",
+        "                              ╚══════════════│                       │",
+        "                                   └─────────│ Child C1 (z=30)       │",
+        "                                             │                       │",
+        "                                             │                       │",
+        "                                             ╰───────────────────────╯",
+        "                                                  └─────────────┘",
+        ""
+      ],
+      "titles": [
+        "Parent A (z=50)",
+        "Parent B (z=20)",
+        "Parent C (z=100)"
+      ],
+      "top_cells": [
+        "(35,13) A '─' #FF44FF on #220044",
+        "(33,14) A '─' #FF88FF on #440044",
+        "(50,17) C ' ' #FFFFFF on #442200",
+        "(48,18) C 'h' #FFFF44 on #442200"
+      ],
+      "zindex_display": "Current Z-Indices - A:50, B:20, C:100"
+    },
+    {
+      "changed_cells": 77,
+      "changed_outside_overlaps": 0,
+      "clock_ms": 4000,
+      "paint_order": "A, C, B",
+      "phase_indicator": "Animation Phase: 3/4 - B Group on Top",
+      "rows": [
+        "",
+        "",
+        "          Nested Render Objects & Z-Index Demo",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "               ┌────Parent A (z=20)────┐",
+        "               │                       │",
+        "               │ Child A1 (z=10)       │",
+        "               │                       │",
+        "               │              ╔═══Parent B (z=100)════╗",
+        "               └──────────────║                       ║",
+        "                    └─────────║ Child B1 (z=20)       ║",
+        "                              ║                       ║",
+        "                              ║                       ║t C (z=50)────╮",
+        "                              ╚═══════════════════════╝              │",
+        "                                   └─────────────┘ld C1 (z=30)       │",
+        "                                             │                       │",
+        "                                             │                       │",
+        "                                             ╰───────────────────────╯",
+        "                                                  └─────────────┘",
+        ""
+      ],
+      "titles": [
+        "Parent A (z=20)",
+        "Parent B (z=100)",
+        "Parent C (z=50)"
+      ],
+      "top_cells": [
+        "(35,13) B ' ' #FFFFFF on #004422",
+        "(33,14) B 'h' #44FF44 on #004422",
+        "(50,17) B '═' #44FF44 on #004422",
+        "(48,18) B '─' #88FF88 on #004400"
+      ],
+      "zindex_display": "Current Z-Indices - A:20, B:100, C:50"
+    },
+    {
+      "changed_cells": 63,
+      "changed_outside_overlaps": 0,
+      "clock_ms": 6000,
+      "paint_order": "A, C, B",
+      "phase_indicator": "Animation Phase: 4/4 - Equal Parents (Child z-index matters)",
+      "rows": [
+        "",
+        "",
+        "          Nested Render Objects & Z-Index Demo",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "               ┌────Parent A (z=60)────┐",
+        "               │                       │",
+        "               │ Child A1 (z=10)       │",
+        "               │                       │",
+        "               │              ╔════Parent B (z=60)════╗",
+        "               └──────────────║                       ║",
+        "                    └─────────║ Child B1 (z=20)       ║",
+        "                              ║                       ║",
+        "                              ║                       ║t C (z=60)────╮",
+        "                              ╚═══════════════════════╝              │",
+        "                                   └─────────────┘ld C1 (z=30)       │",
+        "                                             │                       │",
+        "                                             │                       │",
+        "                                             ╰───────────────────────╯",
+        "                                                  └─────────────┘",
+        ""
+      ],
+      "titles": [
+        "Parent A (z=60)",
+        "Parent B (z=60)",
+        "Parent C (z=60)"
+      ],
+      "top_cells": [
+        "(35,13) B ' ' #FFFFFF on #004422",
+        "(33,14) B 'h' #44FF44 on #004422",
+        "(50,17) B '═' #44FF44 on #004422",
+        "(48,18) B '─' #88FF88 on #004400"
+      ],
+      "zindex_display": "Current Z-Indices - A:60, B:60, C:60"
+    },
+    {
+      "changed_cells": 92,
+      "changed_outside_overlaps": 0,
+      "clock_ms": 8000,
+      "paint_order": "C, B, A",
+      "phase_indicator": "Animation Phase: 1/4 - Original Hierarchy",
+      "rows": [
+        "",
+        "",
+        "          Nested Render Objects & Z-Index Demo",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "               ┌───Parent A (z=100)────┐",
+        "               │                       │",
+        "               │ Child A1 (z=10)       │",
+        "               │                       │",
+        "               │                       │t B (z=50)════╗",
+        "               └───────────────────────┘              ║",
+        "                    └─────────────┘ld B1 (z=20)       ║",
+        "                              ║                       ║",
+        "                              ║                       ║t C (z=20)────╮",
+        "                              ╚═══════════════════════╝              │",
+        "                                   └─────────────┘ld C1 (z=30)       │",
+        "                                             │                       │",
+        "                                             │                       │",
+        "                                             ╰───────────────────────╯",
+        "                                                  └─────────────┘",
+        ""
+      ],
+      "titles": [
+        "Parent A (z=100)",
+        "Parent B (z=50)",
+        "Parent C (z=20)"
+      ],
+      "top_cells": [
+        "(35,13) A '─' #FF44FF on #220044",
+        "(33,14) A '─' #FF88FF on #440044",
+        "(50,17) B '═' #44FF44 on #004422",
+        "(48,18) B '─' #88FF88 on #004400"
+      ],
+      "zindex_display": "Current Z-Indices - A:100, B:50, C:20"
+    }
+  ],
+  "speed_keys": [
+    "start 2000",
+    "+ x10 -> 500",
+    "= x1 -> 500",
+    "- x30 -> 5000",
+    "_ x1 -> 5000"
+  ],
+  "speed_ms": 2000
+}

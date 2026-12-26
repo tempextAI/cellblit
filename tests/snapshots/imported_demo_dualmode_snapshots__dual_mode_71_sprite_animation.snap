@@ -1,0 +1,35 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "atlas_samples": [
+    "fast@12,6 glyph=▀",
+    "main@36,6 glyph=▀",
+    "slow@60,6 glyph=▀"
+  ],
+  "config": {
+    "max_frames": 8
+  },
+  "frames_rendered": 8,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 281,
+  "sample_rows": [
+    "  71_sprite_animation - procedural atlas playback",
+    "        ▀▀▀▀▀▀▀▀                ▀▀▀▀▀▀▀▀                ▀▀▀▀▀▀▀▀",
+    "  fast atlas_frame=6/8 advance=1/2 start=3"
+  ],
+  "sequence_states": [
+    "tick=0 fast=3 main=0 slow=6",
+    "tick=1 fast=3 main=0 slow=6",
+    "tick=2 fast=4 main=0 slow=6",
+    "tick=3 fast=4 main=1 slow=6",
+    "tick=4 fast=5 main=1 slow=6",
+    "tick=5 fast=5 main=1 slow=6",
+    "tick=6 fast=6 main=2 slow=7",
+    "tick=7 fast=6 main=2 slow=7"
+  ]
+}

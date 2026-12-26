@@ -1,0 +1,38 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 301,
+  "notification_badges": [
+    "[ 1/4 ]",
+    "[ 2/4 ]",
+    "[ 3/4 ]",
+    "[ 4/4 ]",
+    "[ 0/4 ]"
+  ],
+  "notification_texts": [
+    "Quick Ping | OpenTUI notification ping delivered. | 42 / 62",
+    "Build Complete | The example build finished successfully. | 46 / 70",
+    "Task Finished | The simulated background task is complete. | 48 / 71",
+    "Action Required | A task is waiting for your input in the terminal. | 55 / 80",
+    "(notification queue empty)"
+  ],
+  "sample_rows": [
+    "  Terminal Desktop Notifications",
+    "  OSC 9 ; [body] ST   |   OSC 777 ; notify ; [title] ; [body] ST",
+    "  [ 1/4 ]",
+    "  Title:   Quick Ping",
+    "  Body:    OpenTUI notification ping delivered.",
+    "  OSC 9:   \\x1b]9;OpenTUI notification ping delivered.\\x1b\\\\",
+    "  OSC 777: \\x1b]777;notify;Quick Ping;OpenTUI notification ping delivered.\\x1b\\\\"
+  ]
+}

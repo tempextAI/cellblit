@@ -1,0 +1,32 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "last_frame": 0,
+  "non_empty_cells": 1920,
+  "orientation": {
+    "pitch": -0.467,
+    "roll": 0.007,
+    "yaw": 0.62
+  },
+  "sample_points": [
+    "(40,12) '▀' fg=#299DF2 bg=#299DF2",
+    "(20,12) '▀' fg=#000000 bg=#000000",
+    "(60,12) '▀' fg=#000000 bg=#000000",
+    "(40,6) '▀' fg=#000000 bg=#000000",
+    "(40,18) '▀' fg=#299DF2 bg=#299DF2"
+  ],
+  "scripted_drag": {
+    "dx": 10,
+    "dy": -4
+  }
+}

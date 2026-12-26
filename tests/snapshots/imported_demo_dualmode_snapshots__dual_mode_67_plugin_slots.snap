@@ -1,0 +1,43 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "build_counts": [
+    "counter=2",
+    "activity=1"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "errors": [
+    "#0 broken-plugin [render] @ header: forced header failure"
+  ],
+  "frames_rendered": 1,
+  "header_after_order_flip": [
+    "activity-plugin",
+    "counter-plugin"
+  ],
+  "header_after_reregister": [
+    "counter-plugin",
+    "activity-plugin"
+  ],
+  "header_after_unregister": [
+    "activity-plugin"
+  ],
+  "header_order": [
+    "counter-plugin",
+    "activity-plugin"
+  ],
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 569,
+  "sample_rows": [
+    "  Demo 67: Plugin Slots — plugin-slots-demo · frame=0",
+    "    [0 counter-plugin] frame=0   [1 activity-plugin] pulse.",
+    "    [0 counter-plugin] Counter",
+    "  plugins=[counter-plugin, activity-plugin, broken-plugin] · builds: counter=3 a"
+  ]
+}

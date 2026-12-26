@@ -1,0 +1,36 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 8
+  },
+  "frames_mixed": 4096,
+  "frames_rendered": 8,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "meter_samples": [
+    "block=0 peak=0.908 rms=0.443 voices=2",
+    "block=1 peak=0.571 rms=0.271 voices=2",
+    "block=2 peak=0.399 rms=0.228 voices=1",
+    "block=3 peak=0.360 rms=0.227 voices=1",
+    "block=4 peak=0.360 rms=0.225 voices=1",
+    "block=5 peak=0.360 rms=0.222 voices=1",
+    "block=6 peak=0.360 rms=0.229 voices=1",
+    "block=7 peak=0.360 rms=0.222 voices=1"
+  ],
+  "non_space_cells": 266,
+  "sample_rows": [
+    "  Native Audio — WAV Mixer",
+    "  PEAK ##############.......................... 0.360",
+    "  RMS  #########............................... 0.222",
+    "  frames_mixed=4096 voices_active=1 sounds_loaded=2 master=1.00"
+  ],
+  "sounds_loaded": 2,
+  "tap_frames_read": 128,
+  "tap_has_signal": true,
+  "voices_active": 1
+}

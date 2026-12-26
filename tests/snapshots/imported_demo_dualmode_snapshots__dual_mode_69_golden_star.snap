@@ -1,0 +1,31 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "banner_rows": [
+    "▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀* opentui — 5000 GitHub stars *▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀",
+    "▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀thank you!▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_empty_cells": 1920,
+  "particle_count": 36,
+  "sample_points": [
+    "(40,12) '▀' fg=#FFFF5C bg=#FFFF5C",
+    "(20,12) '▀' fg=#0D081A bg=#0E091C",
+    "(60,12) '▀' fg=#0D081A bg=#0E091C",
+    "(40,6) '▀' fg=#05030B bg=#05040C",
+    "(40,18) '▀' fg=#070510 bg=#07040F"
+  ],
+  "star": {
+    "tilt": 0.2491,
+    "yaw": 0.49
+  }
+}

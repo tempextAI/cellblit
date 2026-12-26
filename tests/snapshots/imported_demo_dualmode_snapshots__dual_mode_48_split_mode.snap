@@ -1,0 +1,30 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "divider_layouts": [
+    "0:1x22+28,1",
+    "1:1x22+50,1"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 550,
+  "pane_layouts": [
+    "default panes=0:20x22+0,1;1:39x22+21,1;2:19x22+61,1",
+    "grow-left panes=0:28x22+0,1;1:31x22+29,1;2:19x22+61,1",
+    "grow-right panes=0:28x22+0,1;1:21x22+29,1;2:29x22+51,1"
+  ],
+  "sample_rows": [
+    "SplitPane: Tab selects divider, arrows resize",
+    "|--------------------------|#|-------------------|#|---------------------------|",
+    "|                          |#|                   |#|                           |",
+    "q quit | Tab divider | left/right resize                      divider=1"
+  ]
+}

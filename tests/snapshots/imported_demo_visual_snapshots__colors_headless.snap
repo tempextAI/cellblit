@@ -1,0 +1,44 @@
+---
+source: tests/imported_demo_visual_snapshots.rs
+expression: extract_colors_snapshot(&json)
+---
+{
+  "alpha_swatches": [
+    "#FF0000E6",
+    "#FF0000AC",
+    "#FF000073",
+    "#FF000039",
+    "#0000FF"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "creation_swatches": [
+    "#FF6600",
+    "#663399",
+    "#00FF00",
+    "#3399FF",
+    "#E63333CC",
+    "#0000FF"
+  ],
+  "frames_rendered": 1,
+  "gradient_samples": [
+    "#FF0000",
+    "#CB0034",
+    "#970068",
+    "#63009C",
+    "#3000CF",
+    "#0000FF"
+  ],
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 343,
+  "sample_rows": [
+    "                          OpenTUI Color Demonstration",
+    "  #### from_hex #ff6600",
+    "  #### 100% #### 75%  #### 50%  #### 25%  #### 0%",
+    "  ############################################################"
+  ]
+}

@@ -1,0 +1,30 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 1920,
+  "overlap_samples": [
+    "hud(76,1)='S' fg=#FFFFFF bg=#121211",
+    "diagram(4,7)='[' fg=#D2C1FF bg=#110F24",
+    "base(2,3)='-' fg=#FFFFFF bg=#05080F",
+    "marker(77,21)='*' fg=#FFFFFF bg=#05080F"
+  ],
+  "sample_rows": [
+    "  # Genesis spatial report                                           HUD PASS",
+    "  - hud: floating execution status",
+    "    [PRD] --> [Layer]"
+  ],
+  "size_summaries": [
+    "48x14 layers=3 scissor=on non_empty=672 preview=\"  # Genesis spatial report           HUD PASS\"",
+    "72x18 layers=3 scissor=on non_empty=1296 preview=\"  # Genesis spatial report                                   HUD\""
+  ]
+}

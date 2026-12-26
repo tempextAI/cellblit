@@ -1,0 +1,438 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "initial_frame": [
+    "",
+    "",
+    "      Home        Profile     Settings    About       Help                ›",
+    "     ▬▬▬▬▬▬▬▬▬▬▬▬",
+    "      Welcome to the home page",
+    "",
+    "",
+    "",
+    "     Key Controls:",
+    "     ←/→ or [/]: Navigate tabs",
+    "     Enter: Select tab",
+    "     F: Toggle focus",
+    "     U: Toggle underline",
+    "     P: Toggle description",
+    "     S: Toggle scroll arrows",
+    "     W: Toggle wrap selection",
+    "",
+    "",
+    "",
+    "     Highlighted: Home (home) - Index: 0",
+    "     No item selected yet (press Enter to select)",
+    "",
+    "     Tab selector is FOCUSED",
+    ""
+  ],
+  "non_space_cells": 324,
+  "steps": [
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Welcome to the home page"
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=- underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "No item selected yet (press Enter to select)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "start"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Welcome to the home page"
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=- underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "No item selected yet (press Enter to select)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Left at the first tab"
+    },
+    {
+      "highlight": "x=17-28 name=Profile",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "            ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Manage your user profile"
+      ],
+      "state": "selected=1 Profile offset=0 focused=on last=- underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Profile (profile) - Index: 1",
+        "No item selected yet (press Enter to select)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=on last=- underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "No item selected yet (press Enter to select)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "]"
+    },
+    {
+      "highlight": "x=29-40 name=Help",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Settings    About       Help        Projects    Dashboard           ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Get help and support"
+      ],
+      "state": "selected=4 Help offset=2 focused=on last=- underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Help (help) - Index: 4",
+        "No item selected yet (press Enter to select)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right x2"
+    },
+    {
+      "highlight": "x=29-40 name=Help",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Settings    About       Help        Projects    Dashboard           ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Get help and support"
+      ],
+      "state": "selected=4 Help offset=2 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Help (help) - Index: 4",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Enter"
+    },
+    {
+      "highlight": "x=53-64 name=API",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Reports     Users       Admin       Tools       API",
+        "                                                ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " API documentation and testing"
+      ],
+      "state": "selected=11 API offset=7 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: API (api) - Index: 11",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right x7"
+    },
+    {
+      "highlight": "x=53-64 name=API",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Reports     Users       Admin       Tools       API",
+        "                                                ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " API documentation and testing"
+      ],
+      "state": "selected=11 API offset=7 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: API (api) - Index: 11",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right at the last tab"
+    },
+    {
+      "highlight": "x=41-52 name=Tools",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Reports     Users       Admin       Tools       API",
+        "                                    ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Various utility tools"
+      ],
+      "state": "selected=10 Tools offset=7 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Tools (tools) - Index: 10",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "["
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Left x8, back to Settings"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#1e293b",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=off last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is BLURRED"
+      ],
+      "step": "f"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#1e293b",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=off last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is BLURRED"
+      ],
+      "step": "Right while blurred"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#1e293b",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=off last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is BLURRED"
+      ],
+      "step": "Enter while blurred"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=on last=Help underline=on description=on arrows=on wrap=off size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "f"
+    },
+    {
+      "highlight": "x=29-40 name=Settings",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "                        ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Configure application settings"
+      ],
+      "state": "selected=2 Settings offset=0 focused=on last=Help underline=on description=on arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Settings (settings) - Index: 2",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "w"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Welcome to the home page"
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=Help underline=on description=on arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Left x2"
+    },
+    {
+      "highlight": "x=53-64 name=API",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        "‹Reports     Users       Admin       Tools       API",
+        "                                                ▬▬▬▬▬▬▬▬▬▬▬▬",
+        " API documentation and testing"
+      ],
+      "state": "selected=11 API offset=7 focused=on last=Help underline=on description=on arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: API (api) - Index: 11",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Left at the first tab, wrap on"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "▬▬▬▬▬▬▬▬▬▬▬▬",
+        " Welcome to the home page"
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=Help underline=on description=on arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right at the last tab, wrap on"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        " Welcome to the home page",
+        ""
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=Help underline=off description=on arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "u"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help                ›",
+        "",
+        ""
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=Help underline=off description=off arrows=on wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "p"
+    },
+    {
+      "highlight": "x=5-16 name=Home",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help",
+        "",
+        ""
+      ],
+      "state": "selected=0 Home offset=0 focused=on last=Help underline=off description=off arrows=off wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Home (home) - Index: 0",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "s"
+    },
+    {
+      "highlight": "x=17-28 name=Profile",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help",
+        "",
+        ""
+      ],
+      "state": "selected=1 Profile offset=0 focused=on last=Help underline=off description=off arrows=off wrap=on size=80x24",
+      "status_rows": [
+        "Highlighted: Profile (profile) - Index: 1",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED"
+      ],
+      "step": "Right, wrap on"
+    },
+    {
+      "highlight": "x=17-28 name=Profile",
+      "selector_fill": "clipped",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help",
+        "",
+        ""
+      ],
+      "state": "selected=1 Profile offset=0 focused=on last=Help underline=off description=off arrows=off wrap=on size=60x16",
+      "status_rows": [],
+      "step": "resize to 60x16"
+    },
+    {
+      "highlight": "x=17-28 name=Profile",
+      "selector_fill": "#2d3748",
+      "selector_rows": [
+        " Home        Profile     Settings    About       Help",
+        "",
+        ""
+      ],
+      "state": "selected=1 Profile offset=0 focused=on last=Help underline=off description=off arrows=off wrap=on size=120x40",
+      "status_rows": [
+        "Highlighted: Profile (profile) - Index: 1",
+        "Last Selected: Help (help)",
+        "Tab selector is FOCUSED",
+        "Underline: off | Description: off | Scroll arrows: off | Wrap: on"
+      ],
+      "step": "resize to 120x40"
+    }
+  ],
+  "tab_names": [
+    "Home",
+    "Profile",
+    "Settings",
+    "About",
+    "Help",
+    "Projects",
+    "Dashboard",
+    "Reports",
+    "Users",
+    "Admin",
+    "Tools",
+    "API"
+  ]
+}

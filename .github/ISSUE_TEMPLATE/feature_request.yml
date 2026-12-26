@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose a user-visible capability with a clear contract.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the observable result. Do not include credentials, private terminal output, or customer data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: State the user problem and the affected workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Proposed outcome
+      description: State what a user can observe when the request is complete.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API or terminal design
+      description: Show a small caller example or terminal interaction when useful.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: State the current workaround or a smaller approach.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Link to a reproducer, a design record, or a comparable workflow.

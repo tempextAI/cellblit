@@ -1,0 +1,70 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 24
+  },
+  "drain_reads": 7,
+  "events": [
+    "t=8 reconnect attempt=1 delay_ms=10",
+    "t=9 reconnect attempt=2 delay_ms=20",
+    "t=10 recovered",
+    "t=16 reconnect attempt=1 delay_ms=10",
+    "t=17 recovered"
+  ],
+  "final_state": "ended",
+  "frames_played": 10752,
+  "frames_pushed": 10752,
+  "frames_rendered": 24,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 312,
+  "reconnect_attempts": 0,
+  "sample_rows": [
+    "  Audio Streaming — Bounded State Machine",
+    "  state=ended buffered=0/8192 underruns=0 attempts=0",
+    "  PEAK ######################################.. 0.946",
+    "              ####  ####"
+  ],
+  "spectrum_bands": [
+    0.0,
+    0.0,
+    0.953,
+    0.824,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "timeline": [
+    "t=0 state=buffering buffered=512 played=0 underruns=0 attempts=0",
+    "t=1 state=buffering buffered=1024 played=0 underruns=0 attempts=0",
+    "t=2 state=buffering buffered=1536 played=0 underruns=0 attempts=0",
+    "t=3 state=playing buffered=1664 played=384 underruns=0 attempts=0",
+    "t=4 state=playing buffered=1792 played=768 underruns=0 attempts=0",
+    "t=5 state=playing buffered=1920 played=1152 underruns=0 attempts=0",
+    "t=6 state=playing buffered=2048 played=1536 underruns=0 attempts=0",
+    "t=7 state=playing buffered=2176 played=1920 underruns=0 attempts=0",
+    "t=8 state=reconnecting buffered=1792 played=2304 underruns=0 attempts=1",
+    "t=9 state=reconnecting buffered=1408 played=2688 underruns=0 attempts=2",
+    "t=10 state=playing buffered=1536 played=3072 underruns=0 attempts=0",
+    "t=11 state=playing buffered=1664 played=3456 underruns=0 attempts=0",
+    "t=12 state=playing buffered=1792 played=3840 underruns=0 attempts=0",
+    "t=13 state=playing buffered=1920 played=4224 underruns=0 attempts=0",
+    "t=14 state=playing buffered=2048 played=4608 underruns=0 attempts=0",
+    "t=15 state=playing buffered=2176 played=4992 underruns=0 attempts=0",
+    "t=16 state=reconnecting buffered=1792 played=5376 underruns=0 attempts=1",
+    "t=17 state=playing buffered=1920 played=5760 underruns=0 attempts=0",
+    "t=18 state=playing buffered=2048 played=6144 underruns=0 attempts=0",
+    "t=19 state=playing buffered=2176 played=6528 underruns=0 attempts=0",
+    "t=20 state=playing buffered=2304 played=6912 underruns=0 attempts=0",
+    "t=21 state=playing buffered=2432 played=7296 underruns=0 attempts=0",
+    "t=22 state=playing buffered=2560 played=7680 underruns=0 attempts=0",
+    "t=23 state=playing buffered=2688 played=8064 underruns=0 attempts=0"
+  ],
+  "underruns": 0
+}

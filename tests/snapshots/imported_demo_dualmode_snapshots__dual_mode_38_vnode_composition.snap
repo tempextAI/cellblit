@@ -1,0 +1,45 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "deep_nest_samples": [
+    "<Container>",
+    "  <Row>",
+    "    <Column>",
+    "      <Item>",
+    "        <deep-leaf>"
+  ],
+  "empty_children_samples": [
+    "<Container>"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 146,
+  "sample_rows": [
+    "  VNode Tree — Component Hierarchy",
+    "<Container>",
+    "    <Row>",
+    "                <Name: Alice>"
+  ],
+  "tree_samples": [
+    "<Container>",
+    "  <Row>",
+    "    <Column>",
+    "      <Item>",
+    "        <Name: Alice>",
+    "      <Item>",
+    "        <Role: Engineer>",
+    "    <Column>",
+    "      <Item>",
+    "        <Status: Active>",
+    "      <Item>",
+    "        <Score: 98.5>"
+  ]
+}

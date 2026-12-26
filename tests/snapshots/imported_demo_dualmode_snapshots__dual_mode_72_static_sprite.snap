@@ -1,0 +1,37 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 1920,
+  "opaque_counts": [
+    "heart=40 heart-3x=360 ratio=9",
+    "gem=32",
+    "tree=26"
+  ],
+  "placements": [
+    "heart-1x@4,3 8x8px",
+    "heart-2x@16,3 16x16px",
+    "heart-3x@36,3 24x24px",
+    "gem-2x@64,3 16x16px",
+    "tree-2x@64,13 16x16px"
+  ],
+  "sample_rows": [
+    "·   heart-1x·   heart-2x·   ·   ·   heart-3x·   ·   ·   ·   ·   gem-2x  ·   ·",
+    "·   ·  ▀▀   ·   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀·   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀·   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀",
+    "·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ▀▀▀▀▀▀▀▀·"
+  ],
+  "transparency_samples": [
+    "heart-1x-corner@4,6 glyph=·",
+    "heart-2x-center@23,6 glyph=▀",
+    "open-background@0,10 glyph=·"
+  ]
+}

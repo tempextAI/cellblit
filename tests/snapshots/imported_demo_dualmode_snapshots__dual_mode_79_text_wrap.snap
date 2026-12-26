@@ -1,0 +1,63 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 235,
+  "sample_rows": [
+    "Text Wrap",
+    "mode=word width=40",
+    "|·········|·········|·········|·········",
+    "The renderer wraps text at the width it",
+    "is given, not at the width the author",
+    "guessed, so a narrow pane and a wide",
+    "pane show the same paragraph.",
+    ""
+  ],
+  "wide_samples": [
+    "width=24 virtual_lines=5",
+    "宽 字 符  wide テ ス ト",
+    "boundary 文 字  overflow —",
+    "mixed 全 角  and ASCII in",
+    "one paragraph that has",
+    "width=12 virtual_lines=10",
+    "宽 字 符  wide",
+    "テ ス ト",
+    "boundary 文",
+    "字  overflow"
+  ],
+  "wrap_samples": [
+    "mode=none width=40 virtual_lines=1",
+    "The renderer wraps text at the width it",
+    "mode=none width=18 virtual_lines=1",
+    "The renderer wraps",
+    "mode=char width=40 virtual_lines=4",
+    "The renderer wraps text at the width it",
+    "is given, not at the width the author gu",
+    "essed, so a narrow pane and a wide pane",
+    "show the same paragraph.",
+    "mode=char width=18 virtual_lines=8",
+    "The renderer wraps",
+    " text at the width",
+    " it is given, not",
+    "at the width the a",
+    "mode=word width=40 virtual_lines=4",
+    "The renderer wraps text at the width it",
+    "is given, not at the width the author",
+    "guessed, so a narrow pane and a wide",
+    "pane show the same paragraph.",
+    "mode=word width=18 virtual_lines=9",
+    "The renderer wraps",
+    "text at the width",
+    "it is given, not",
+    "at the width the"
+  ]
+}

@@ -1,0 +1,40 @@
+---
+source: tests/imported_demo_render_snapshots.rs
+expression: extract_opacity_snapshot(&json)
+---
+{
+  "config": {
+    "headless_keys": "",
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "layered_samples": [
+    "background 0,5: |fg=#FFFFFF|bg=#1A1A2E",
+    "header-border 0,0:┌|fg=#FFFFFF|bg=#16213E",
+    "header-text 9,1:O|fg=#E94560|bg=#16213E",
+    "box1-border 10,8:╔|fg=#FFFFFF|bg=#E94560",
+    "box1-fill 11,9: |fg=#FFFFFF|bg=#E94560",
+    "box2-border-over-box1 18,10:╔|fg=#D8D7DF|bg=#3B3760",
+    "box1-glyph-under-box2 19,11:x|fg=#3F5D80|bg=#3B3760",
+    "box3-border 26,12:╔|fg=#A39AB8|bg=#473672",
+    "box4-border 34,14:╔|fg=#6A869E|bg=#2A5374",
+    "box2-border-under-box4 36,17:═|fg=#6C8DA3|bg=#2A5374",
+    "nested-border 40,8:┌|fg=#E6C3CB|bg=#AB3851",
+    "parent-label 42,10:P|fg=#E6C3CB|bg=#AB3851",
+    "child-border 42,11:┌|fg=#A57D91|bg=#743756",
+    "effective-label 50,13:E|fg=#A56B38|bg=#743756"
+  ],
+  "non_space_cells": 665,
+  "sample_rows": [
+    "│        OPACITY DEMO | 1-4: Toggle opacity | A: Animate | Ctrl+C: Exit        │",
+    "          ╔══════════════════╗          ┌─────────────────────────────────┐",
+    "          ║      B║x 1       ║       ║  │ ┌─────────────────────────────┐ │",
+    "          ║       ║      B║x 2       ║  │ │  ║    Effective: 0.35       │ │",
+    "                  ╚═══════║═══════║══╝  └─────────────────────────────────┘",
+    "                                  ╚══════════════════╝"
+  ]
+}

@@ -1,0 +1,54 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 395,
+  "sample_rows": [
+    "  Mouse Interaction Demo with Draggable Objects",
+    "  Drag boxes around • Move mouse: turquoise trails",
+    "  Hold + move: orange drag trails • Click cells: toggle pink",
+    "  Scroll on boxes: shows direction • Escape: menu",
+    "                              █",
+    "          ╭──────Box 1───────╮",
+    "          │   │              │ │",
+    "          │   │   got        │ │",
+    "          │   │drag-bgot2    │ │                              ╭────O hidden────╮",
+    "          │   │       out    │ │                              │This should be c│",
+    "          │   │              │ │                  │           │      │         │",
+    "              ╰────────────────╯                  │           │      │         │",
+    "                                                  │       drag│      │         │",
+    "                                                  │           │      │         │",
+    "                                                  │           ╰──────│─────────╯"
+  ],
+  "script": [
+    "move 4..9,6: on=0 trail=6 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=6 in 4,6..9,6",
+    "click 20,6: on=1 trail=6 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=6 in 4,6..20,6",
+    "drag 30..33,6: on=2 trail=9 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=10 in 4,6..33,6",
+    "click 20,6 again: on=1 trail=9 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=9 in 4,6..32,6",
+    "click 90,5 beyond the canvas: on=1 trail=9 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=8 in 4,6..32,6",
+    "click the title at 10,1: on=1 trail=9 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z100,,'','' b4=15,20,18x11,z100,,'','' changed=9 in 4,6..33,6",
+    "click box 3 at 55,18: on=1 trail=9 b1=10,8,20x10,z100,,'','' b2=30,12,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=189 in 4,6..69,23",
+    "drag box 2 over box 1: on=1 trail=9 b1=10,8,20x10,z100,,'over drag-box-2','' b2=14,9,18x10,z102,pressed,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=356 in 4,6..47,21",
+    "release box 2 on box 1: on=1 trail=9 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=190 in 4,6..33,18",
+    "bounce after 100 ms: on=1 trail=9 b1=10,8,30x15,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=321 in 4,6..39,22",
+    "bounce after 600 ms: on=1 trail=9 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=321 in 4,6..39,22",
+    "scroll up on box 3: on=1 trail=9 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','scroll up' b4=15,20,18x11,z100,,'','' changed=22 in 4,6..64,20",
+    "scroll text after 1000 ms: on=1 trail=9 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','scroll up' b4=15,20,18x11,z100,,'','' changed=18 in 4,6..64,20",
+    "scroll text after 2100 ms: on=1 trail=3 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=22 in 4,6..64,20",
+    "malformed reports: on=1 trail=3 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'','' b3=50,15,20x11,z101,pressed,'','' b4=15,20,18x11,z100,,'','' changed=none",
+    "drag box 4 to 79,23: on=1 trail=0 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'out','' b3=50,15,20x11,z101,pressed,'','' b4=62,13,18x11,z100,,'','' changed=279 in 15,6..79,23",
+    "after 3100 ms: on=1 trail=0 b1=10,8,20x10,z100,,'drag-box-2','' b2=14,9,18x10,z100,,'out','' b3=50,15,20x11,z101,pressed,'','' b4=62,13,18x11,z100,,'','' changed=none"
+  ],
+  "toggled_cells": [
+    "30,6"
+  ]
+}

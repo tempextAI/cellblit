@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "generated_at": "2026-10-05T17:33:00Z",
+  "machine_info": {
+    "os": "macos",
+    "note": "Reference macOS arm64 host (aarch64-apple-darwin), dev profile opt-level 1, load average 5.5 to 10. Each value is the slowest of four runs' minimums; each run keeps the fastest of seven batches. Measured for  at 214842f."
+  },
+  "thresholds": {
+    "regression_threshold_percent": 400,
+    "improvement_threshold_percent": 50
+  },
+  "baselines": {
+    "rendering": {
+      "full_screen_clear_100x_us": 1049,
+      "full_screen_text_render_100x_us": 2227,
+      "diff_render_10pct_changes_ms": 20,
+      "diff_render_50pct_changes_ms": 50,
+      "diff_render_90pct_changes_ms": 80
+    },
+    "buffer_operations": {
+      "large_buffer_create_200x60_us": 1248,
+      "scissor_push_pop_1000x_us": 4,
+      "opacity_stack_1000x_us": 3,
+      "cell_iteration_full_buffer_us": 7805,
+      "blended_set_1000x_us": 11
+    },
+    "text_operations": {
+      "large_file_load_100kb_ms": 100,
+      "text_insert_1000_chars_us": 333,
+      "undo_redo_100x_us": 556,
+      "wrap_recalculation_ms": 50
+    },
+    "input_processing": {
+      "parse_1000_keystrokes_us": 18,
+      "parse_1000_mouse_events_us": 41,
+      "parse_large_paste_10kb_us": 32
+    },
+    "e2e": {
+      "demo_showcase_tour_max_runtime_s": 30,
+      "demo_showcase_tour_min_fps": 15,
+      "demo_showcase_headless_max_ms": 5000
+    }
+  }
+}

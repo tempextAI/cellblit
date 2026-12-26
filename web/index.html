@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CellBlit — Playable WebAssembly Terminal Demo</title>
+  <link rel="stylesheet" href="./vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>CellBlit</h1>
+          <p class="subtitle">Rust WebAssembly renderer streaming live ANSI diffs into vendored xterm.js</p>
+        </div>
+      </div>
+      <div class="telemetry" aria-live="polite">
+        <span class="pill"><span class="pill-label">Frame</span><strong id="stat-frame">0</strong></span>
+        <span class="pill"><span class="pill-label">Diff</span><strong id="stat-diff">0</strong></span>
+        <span class="pill"><span class="pill-label">ANSI</span><strong id="stat-bytes">0 B</strong></span>
+        <span class="pill"><span class="pill-label">FPS</span><strong id="stat-fps">0</strong></span>
+      </div>
+    </header>
+
+    <nav class="controls" aria-label="Demo controls">
+      <div class="group" role="tablist" aria-label="Scenes">
+        <button class="btn scene-btn active" data-scene="0" type="button">1 · 3D Phong</button>
+        <button class="btn scene-btn" data-scene="1" type="button">2 · SurfaceStack</button>
+        <button class="btn scene-btn" data-scene="2" type="button">3 · Markdown</button>
+        <button class="btn scene-btn" data-scene="3" type="button">4 · Telemetry</button>
+      </div>
+      <div class="group">
+        <button class="btn" id="btn-theme" type="button">Theme: Dark Ink</button>
+        <button class="btn" id="btn-diff" type="button">Diff Highlight: Off</button>
+        <button class="btn" id="btn-slideshow" type="button" aria-pressed="false">Slideshow: Off</button>
+        <button class="btn" id="btn-pause" type="button">Pause</button>
+        <button class="btn" id="btn-reset" type="button">Reset</button>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <div id="terminal" class="terminal-host" aria-label="Interactive terminal viewport"></div>
+      <div id="status-banner" class="status-banner" hidden></div>
+    </main>
+
+    <footer class="footer">
+      <span>Keyboard: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>Tab</kbd> switch scenes · <kbd>WASD</kbd> / arrows move light, panel, or scroll · <kbd>t</kbd> theme · <kbd>v</kbd> diff overlay · <kbd>p</kbd> slideshow · <kbd>Space</kbd> pause · <kbd>r</kbd> reset · Mouse click, drag, and wheel supported.</span>
+      <span class="copyright">CellBlit · Self-contained WebAssembly bundle (zero CDN)</span>
+    </footer>
+  </div>
+
+  <script src="./vendor/xterm/xterm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

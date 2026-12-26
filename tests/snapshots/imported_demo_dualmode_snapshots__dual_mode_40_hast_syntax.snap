@@ -1,0 +1,66 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "empty_node_samples": [
+    "Root"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "nested_node_samples": [
+    "Root",
+    "Paragraph",
+    "Emphasis",
+    "Text"
+  ],
+  "non_space_cells": 232,
+  "sample_rows": [
+    "# Getting Started",
+    "## Code Example",
+    "  fn main() {",
+    "```"
+  ],
+  "styled_samples": [
+    "Root:#C9D1D9",
+    "Heading:#FFE66D+bold",
+    "Text:#C9D1D9",
+    "Paragraph:#C9D1D9",
+    "Text:#C9D1D9",
+    "Emphasis:#FFE66D",
+    "Text:#C9D1D9",
+    "Text:#C9D1D9",
+    "Heading:#4ECDC4+bold",
+    "Text:#C9D1D9",
+    "Code:#8B949E",
+    "Paragraph:#C9D1D9",
+    "Text:#C9D1D9",
+    "Emphasis:#FFE66D",
+    "Text:#C9D1D9",
+    "Text:#C9D1D9"
+  ],
+  "token_kinds": [
+    "Root",
+    "Heading",
+    "Text",
+    "Paragraph",
+    "Text",
+    "Emphasis",
+    "Text",
+    "Text",
+    "Heading",
+    "Text",
+    "Code",
+    "Paragraph",
+    "Text",
+    "Emphasis",
+    "Text",
+    "Text"
+  ]
+}

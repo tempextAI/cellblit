@@ -1,0 +1,31 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 1422,
+  "sample_rows": [
+    "  *checker            gradient           noise              brick",
+    "  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀   ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀",
+    " ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀"
+  ],
+  "sampling_samples": [
+    "mode=nearest u=0.25 v=0.50 color=#3B4252",
+    "mode=bilinear u=0.25 v=0.50 color=#8A909E"
+  ],
+  "selected_texture": "checker",
+  "texture_samples": [
+    "checker@8,8=#D8DEE9",
+    "gradient@8,8=#987A50",
+    "noise@8,8=#90BFC5",
+    "brick@8,8=#BA4D33"
+  ]
+}

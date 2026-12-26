@@ -1,0 +1,62 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "code_summaries": [
+    "mode=full payload_len=28 dims=37x37 modules=29 pixel_errors=0",
+    "mode=half payload_len=28 dims=37x19 modules=29 pixel_errors=0",
+    "mode=quarter payload_len=28 dims=19x19 modules=29 pixel_errors=0"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "flow": [
+    "start | 80x24 text=28 cursor=0 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "End, type /x?q= and 52 a | 80x24 text=85 cursor=85 row=1/2 shown=85 modules=41 ecl=M level=M cap=8 quiet=4 theme=0 fallback text pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "type b, Up | 80x24 text=86 cursor=10 row=0/2 shown=86 modules=41 ecl=M level=M cap=8 quiet=4 theme=0 fallback text pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Down, Ctrl+W | 80x24 text=31 cursor=31 row=0/1 shown=31 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Alt+B, Ctrl+K | 80x24 text=29 cursor=29 row=0/1 shown=29 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+Left, Alt+D | 80x24 text=28 cursor=28 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+- | 80x24 text=29 cursor=28 row=0/1 shown=29 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+. | 80x24 text=28 cursor=28 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Home, Ctrl+E | 80x24 text=28 cursor=28 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+U | 80x24 text=0 cursor=0 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "type 10 hiragana a | 80x24 text=10 cursor=10 row=0/1 shown=30 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Enter, type x | 80x24 text=12 cursor=12 row=1/2 shown=32 modules=29 ecl=M level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Up, Ctrl+Shift+D | 80x24 text=1 cursor=0 row=0/1 shown=1 modules=21 ecl=H level=M cap=8 quiet=4 theme=0 scale=1 code 29x15 at 25,5 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Right, Backspace | 80x24 text=0 cursor=0 row=0/1 shown=28 modules=29 ecl=Q level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+N | 80x24 text=37 cursor=0 row=0/1 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=0 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=0 focus=field panel=off",
+    "Ctrl+T | 80x24 text=37 cursor=0 row=0/1 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=1 scale=1 code 37x19 at 21,3 pixel_errors=0 error=none | live level=M cap=8 quiet=4 theme=1 focus=field panel=off",
+    "type 2400 x | 80x24 text=2437 cursor=2400 row=31/33 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=1 scale=1 code 37x19 at 21,3 pixel_errors=0 error=2437 bytes do not fit at level M | live level=M cap=8 quiet=4 theme=1 focus=field panel=off",
+    "Ctrl+T | 80x24 text=2437 cursor=2400 row=31/33 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=1 scale=1 code 37x19 at 21,3 pixel_errors=0 error=2437 bytes do not fit at level M | live level=M cap=8 quiet=4 theme=2 focus=field panel=off",
+    "resize 120x40 | 120x40 text=2437 cursor=2400 row=20/22 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=1 scale=1 code 37x19 at 41,11 pixel_errors=0 error=2437 bytes do not fit at level M | live level=M cap=8 quiet=4 theme=2 focus=field panel=off",
+    "Ctrl+A | 120x40 text=2437 cursor=2400 row=20/22 shown=37 modules=29 ecl=M level=M cap=8 quiet=4 theme=1 scale=1 code 37x19 at 24,11 pixel_errors=0 error=2437 bytes do not fit at level M | live level=M cap=8 quiet=4 theme=2 focus=field panel=on",
+    "Tab, Up | 120x40 text=2437 cursor=2400 row=20/22 shown=2437 modules=165 ecl=L level=L cap=8 quiet=4 theme=2 fallback text pixel_errors=0 error=none | live level=L cap=8 quiet=4 theme=2 focus=Error correction panel=on",
+    "Down, Tab, Up | 120x40 text=2437 cursor=2400 row=20/22 shown=2437 modules=165 ecl=L level=L cap=8 quiet=4 theme=2 fallback text pixel_errors=0 error=2437 bytes do not fit at level M | live level=M cap=4 quiet=4 theme=2 focus=Scale cap panel=on",
+    "Ctrl+N | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=25 ecl=M level=M cap=4 quiet=4 theme=2 scale=2 code 66x34 at 10,4 pixel_errors=0 error=none | live level=M cap=4 quiet=4 theme=2 focus=Scale cap panel=on",
+    "Shift+Tab, Up, Up | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=4 quiet=4 theme=2 scale=1 code 41x21 at 22,10 pixel_errors=0 error=none | live level=H cap=4 quiet=4 theme=2 focus=Error correction panel=on",
+    "Tab, Shift+Down | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=1 quiet=4 theme=2 scale=1 code 41x21 at 22,10 pixel_errors=0 error=none | live level=H cap=1 quiet=4 theme=2 focus=Scale cap panel=on",
+    "Tab, Up | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=1 quiet=8 theme=2 scale=1 code 49x25 at 18,8 pixel_errors=0 error=none | live level=H cap=1 quiet=8 theme=2 focus=Quiet zone panel=on",
+    "Shift+Tab, Down | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 scale=1 code 49x25 at 18,8 pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=Scale cap panel=on",
+    "Tab, Tab | 120x40 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 scale=1 code 49x25 at 18,8 pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=on",
+    "resize back | 80x24 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 fallback text pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=on",
+    "Ctrl+A | 80x24 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 fallback text pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=off",
+    "resize 40x10 | 40x10 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 fallback text pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=off",
+    "resize back | 80x24 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 fallback text pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=off",
+    "Esc | 80x24 text=24 cursor=0 row=0/1 shown=24 modules=33 ecl=H level=H cap=2 quiet=8 theme=2 fallback text pixel_errors=0 error=none | live level=H cap=2 quiet=8 theme=2 focus=field panel=off | quit"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 564,
+  "sample_rows": [
+    "│ https://tempext.ai/cellblit/                                                 │",
+    "",
+    "                         ▄▄▄▄▄▄▄  ▄   ▄  ▄▄ ▄▄ ▄▄▄▄▄▄▄",
+    "                         ▀▄▄▄▄▀▄▄▀ ▀▀▄█ █▀ █▀█▀█  █  ▀",
+    "Tab focus | Ctrl+N next URL | Ctrl+T theme | Ctrl+A advanced | Esc quits"
+  ]
+}

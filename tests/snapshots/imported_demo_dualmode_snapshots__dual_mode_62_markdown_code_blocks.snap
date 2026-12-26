@@ -1,0 +1,37 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "badge_samples": [
+    "done: '[' fg=#86EFAC",
+    "active: '[' fg=#67E8F9",
+    "queued: '[' fg=#CBD5E1",
+    "blocked: '[' fg=#FDA4AF"
+  ],
+  "card_top": 3,
+  "config": {
+    "max_frames": 1
+  },
+  "final_y": 16,
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "markdown_segments": 2,
+  "narrow_final_y": 31,
+  "non_space_cells": 585,
+  "sample_rows": [
+    "  Markdown Code Block Renderers",
+    "   taskflow: Ship markdown plug-ins",
+    "   [OK] Parse fenced language      done",
+    "   progress 1/4 ██████░░░░░░░░░░░░░░░░░░",
+    "      println!(\"plain code block\");"
+  ],
+  "steps_active": 1,
+  "steps_blocked": 1,
+  "steps_done": 1,
+  "steps_queued": 1,
+  "taskflow_blocks": 1
+}

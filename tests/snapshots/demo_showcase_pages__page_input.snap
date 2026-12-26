@@ -1,0 +1,13 @@
+---
+source: tests/demo_showcase_pages.rs
+expression: page_signature(&json)
+---
+{
+  "content_hash": "84f189437f8a6e59",
+  "frames_rendered": 10,
+  "last_dirty_cells": 41,
+  "layout_mode": "Full",
+  "occupied_cells": 1023,
+  "section": "Input",
+  "top_bar": "OpenTUIShowcaseInput[Normal] Sidebar"
+}

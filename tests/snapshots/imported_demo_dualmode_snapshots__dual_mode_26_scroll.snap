@@ -1,0 +1,47 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 1390,
+  "sample_rows": [
+    "┌──────────────────────────────────────────────────────────────────────────────┐",
+    "│  1  Line 1 — The quick brown fox jumps over the lazy dog                    █│",
+    "│  2  Line 2 — The quick brown fox jumps over the lazy dog                    █│",
+    "└──────────────────────────────────────────────────────────────────────────────┘",
+    " Controls: ↑/↓ PgUp/PgDn Home/End | N Add row | Q Quit",
+    " Scrollbars: V Toggle vertical"
+  ],
+  "steps": [
+    "start: size=80x24 viewport=77x20 rows=60 offset=0 max=40 visible=1-20 bar=0+6/20 outside_clip=0",
+    "down: size=80x24 viewport=77x20 rows=60 offset=4 max=40 visible=5-24 bar=1+6/20 outside_clip=0",
+    "down: size=80x24 viewport=77x20 rows=60 offset=8 max=40 visible=9-28 bar=2+6/20 outside_clip=0",
+    "page_down: size=80x24 viewport=77x20 rows=60 offset=18 max=40 visible=19-38 bar=6+6/20 outside_clip=0",
+    "end: size=80x24 viewport=77x20 rows=60 offset=40 max=40 visible=41-60 bar=14+6/20 outside_clip=0",
+    "down_past_end: size=80x24 viewport=77x20 rows=60 offset=40 max=40 visible=41-60 bar=14+6/20 outside_clip=0",
+    "page_up: size=80x24 viewport=77x20 rows=60 offset=30 max=40 visible=31-50 bar=10+6/20 outside_clip=0",
+    "home: size=80x24 viewport=77x20 rows=60 offset=0 max=40 visible=1-20 bar=0+6/20 outside_clip=0",
+    "up_past_top: size=80x24 viewport=77x20 rows=60 offset=0 max=40 visible=1-20 bar=0+6/20 outside_clip=0",
+    "wheel_down_in_box: size=80x24 viewport=77x20 rows=60 offset=1 max=40 visible=2-21 bar=0+6/20 outside_clip=0",
+    "wheel_down_on_instructions: size=80x24 viewport=77x20 rows=60 offset=1 max=40 visible=2-21 bar=0+6/20 outside_clip=0",
+    "add_row: size=80x24 viewport=77x20 rows=61 offset=1 max=41 visible=2-21 bar=0+6/20 outside_clip=0",
+    "end: size=80x24 viewport=77x20 rows=61 offset=41 max=41 visible=42-61 bar=14+6/20 outside_clip=0",
+    "resize_40x10: size=40x10 viewport=37x6 rows=61 offset=41 max=55 visible=42-47 bar=3+1/6 outside_clip=0",
+    "page_down: size=40x10 viewport=37x6 rows=61 offset=44 max=55 visible=45-50 bar=4+1/6 outside_clip=0",
+    "resize_80x70: size=80x70 viewport=78x66 rows=61 offset=0 max=0 visible=1-61 bar=hidden outside_clip=0",
+    "down_when_content_fits: size=80x70 viewport=78x66 rows=61 offset=0 max=0 visible=1-61 bar=hidden outside_clip=0",
+    "end_when_content_fits: size=80x70 viewport=78x66 rows=61 offset=0 max=0 visible=1-61 bar=hidden outside_clip=0",
+    "toggle_vertical: size=80x70 viewport=77x66 rows=61 offset=0 max=0 visible=1-61 bar=0+66/66 outside_clip=0",
+    "toggle_vertical: size=80x70 viewport=78x66 rows=61 offset=0 max=0 visible=1-61 bar=hidden outside_clip=0",
+    "resize_back: size=80x24 viewport=78x20 rows=61 offset=0 max=41 visible=1-20 bar=hidden outside_clip=0",
+    "toggle_vertical: size=80x24 viewport=77x20 rows=61 offset=0 max=41 visible=1-20 bar=0+6/20 outside_clip=0"
+  ]
+}

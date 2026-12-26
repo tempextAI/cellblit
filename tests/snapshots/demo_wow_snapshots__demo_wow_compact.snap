@@ -1,0 +1,25 @@
+---
+source: tests/demo_wow_snapshots.rs
+expression: extract_snapshot(&json)
+---
+{
+  "beacon_x": 36,
+  "config": {
+    "max_frames": 8,
+    "seed": 11
+  },
+  "frames_rendered": 8,
+  "headless_size": {
+    "height": 20,
+    "width": 72
+  },
+  "layout_mode": "Compact",
+  "non_space_cells": 259,
+  "pulse_band_width": 14,
+  "sample_rows": [
+    "    mode: sync               AURORA SIGNAL",
+    "                                │      ██    ██    ██              │",
+    ""
+  ],
+  "waveform_energy": 63
+}

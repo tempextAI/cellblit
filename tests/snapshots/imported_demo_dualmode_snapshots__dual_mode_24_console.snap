@@ -1,0 +1,45 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "behaviours": [
+    "follow: entries=30 offset=10/10 follow=true visible=true rows=20",
+    "scrollback: held=6 after_append=6 follow=false top_unchanged=true",
+    "repin: entries=40 offset=20/20 follow=true visible=true rows=20",
+    "hidden: offset_frozen=true rows_drawn=0 cells_drawn=0",
+    "reshown: entries=50 offset=30/30 follow=true visible=true rows=20",
+    "eviction: max_entries=4 entries=4 oldest=[INFO]  Markdown renderer initialized with default theme"
+  ],
+  "click_samples": [
+    "click(6,1) -> follow: console: entries=40 offset=20/20 follow=true visible=true rows=20",
+    "click(15,1) -> top: console: entries=40 offset=0/20 follow=false visible=true rows=20",
+    "click(24,1) -> clear: console: entries=0 offset=0/0 follow=true visible=true rows=0",
+    "click(34,1) -> hide: console: entries=0 offset=0/0 follow=true visible=false rows=0",
+    "click(1,4) -> (no button)",
+    " [ Follow ] [ Top ] [ Clear ] [ Hide ]"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "level_colors": [
+    "Debug: #6C6C8A",
+    "Info: #4ECDC4",
+    "Warn: #FFE66D",
+    "Error: #FF6B6B"
+  ],
+  "max_offset": 30,
+  "non_space_cells": 1261,
+  "rendered_lines": 20,
+  "sample_rows": [
+    " Console — streaming log output",
+    " [INFO]  Genesis renderer core initialized",
+    " ↑/↓ scroll · f follow · h hide · q quit  |  50 entries · row 30/30 · follow on"
+  ],
+  "scroll_offset": 30
+}

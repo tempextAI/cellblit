@@ -1,0 +1,35 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 627,
+  "resolved_positions": [
+    "vp=60x18 label=10% x=1 y=1 w=11 h=5",
+    "vp=60x18 label=25% x=15 y=4 w=12 h=7",
+    "vp=60x18 label=50% x=30 y=6 w=10 h=4",
+    "vp=60x18 label=75% x=42 y=2 w=13 h=6",
+    "vp=60x18 label=Center x=22 y=8 w=13 h=4",
+    "vp=60x18 label=Off x=52 y=15 w=8 h=3",
+    "vp=80x24 label=10% x=1 y=2 w=15 h=7",
+    "vp=80x24 label=25% x=20 y=5 w=17 h=9",
+    "vp=80x24 label=50% x=40 y=8 w=14 h=6",
+    "vp=80x24 label=75% x=57 y=3 w=18 h=8",
+    "vp=80x24 label=Center x=29 y=12 w=18 h=5",
+    "vp=80x24 label=Off x=69 y=20 w=11 h=4"
+  ],
+  "sample_rows": [
+    " Relative Positioning — 80×24 viewport",
+    " │─────────────│    │               │   │────────────│   │                │",
+    "                    │        │────────────────│      │",
+    "                                                                     │─────────│"
+  ]
+}

@@ -1,0 +1,35 @@
+---
+source: tests/imported_demo_render_snapshots.rs
+expression: extract_scissor_snapshot(&json)
+---
+{
+  "clip_bounds": {
+    "h": 10,
+    "w": 52,
+    "x": 4,
+    "y": 5
+  },
+  "clipped_markers": [
+    "4,6:i|fg=#FECA57|bg=#0F111A",
+    "5,6:s|fg=#FECA57|bg=#292F32",
+    "2,6: |fg=#FFFFFF|bg=#0F111A",
+    "7,9: |fg=#FFFFFF|bg=#1C242B",
+    "26,9: |fg=#FFFFFF|bg=#1C242B",
+    "55,6:│|fg=#576574|bg=#0F111A"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 361,
+  "sample_rows": [
+    "                                Scissor Clipping",
+    "    is text is clipped on the left and right.          │",
+    "    │  ───────────────────────│──────────────────────  │",
+    "    └──────────────────────────────────────────────────┘"
+  ]
+}

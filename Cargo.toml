@@ -1,0 +1,369 @@
+[workspace]
+members = []
+resolver = "3"
+
+[workspace.package]
+authors = ["Tempext Corporation <no-reply@tempext.com>"]
+
+[package]
+name = "cellblit"
+version = "0.39.2"
+publish = true
+edition = "2024"
+rust-version = "1.100"
+authors.workspace = true
+description = "CellBlit: renderer-first terminal UI engine for Rust with double-buffered cell diffing, alpha compositing, grapheme-safe Unicode, streaming Markdown, and Kitty/Sixel graphics"
+license = "Apache-2.0"
+repository = "https://github.com/tempextAI/cellblit"
+documentation = "https://docs.rs/cellblit"
+readme = "README.md"
+keywords = ["tui", "terminal", "renderer", "markdown", "ui"]
+categories = ["command-line-interface", "rendering", "text-processing"]
+exclude = [
+    ".DS_Store",
+    ".git/",
+    ".github/",
+    "assets/",
+    "web/",
+    "tests/snapshots/",
+    "tests/golden/",
+    "*.png",
+    "*.webp",
+]
+
+[package.metadata.docs.rs]
+features = [
+    "markdown",
+    "qrcode",
+    "image",
+    "video",
+    "audio",
+    "kitty-zlib",
+    "host-clipboard",
+    "terminal-embed",
+    "anstyle",
+    "framework-leptos",
+    "framework-dioxus",
+]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["markdown"]
+# Enable PTY-based E2E tests (require real terminal, slower)
+pty-tests = []
+# High-level rendering modules
+markdown = ["dep:pulldown-cmark", "dep:unicase"]
+qrcode = ["dep:qrcode"]
+image = ["dep:png", "dep:zune-jpeg", "dep:gif", "dep:image-webp", "dep:moxcms", "kitty-zlib"]
+# Opt-in RFC-1950 zlib compression (`o=z`) for Kitty graphics transfers
+#. Off by default so minimal builds omit flate2/zlib-rs;
+# enabled automatically by `image`, which already pulls flate2 via `png`.
+kitty-zlib = ["dep:flate2"]
+# Local MOV/MP4 H.264 video through application-supplied FFmpeg executables.
+# It reuses retained image placement for decoded RGBA frames and adds no decoder dependency.
+video = ["image"]
+# Framework integration adapters
+framework-leptos = []
+framework-dioxus = []
+# Pure-Rust bounded audio core (engine, mixer, WAV/MP3 decode, FFT, capture ring,
+# streaming state machine) with zero cpal/ALSA/OS device dependencies.
+audio-core = ["dep:nanomp3"]
+# Full audio subsystem adding OS hardware playback and capture via cpal.
+audio = ["audio-core", "dep:cpal"]
+# Retained terminal screen model. The caller still owns the process and PTY.
+terminal-embed = ["dep:vt100"]
+
+# Answer terminal-control semantic snapshot requests over its Unix socket.
+# Unix only, no dependencies: the protocol is newline-delimited JSON and the
+# crate serializes it in-crate, as it does for WAV and the FFT.
+termctrl = []
+# Optional conversion from `anstyle::Style` into `cellblit::Style`.
+anstyle = ["dep:anstyle"]
+# Opt-in native host clipboard service (read/write/clear with deadlines across
+# macOS, Linux Wayland/WSLg/X11, and Windows; zero external crate dependencies, GH #35).
+host-clipboard = []
+
+[dependencies]
+anstyle = { version = "1.0", optional = true }
+# In-tree terminal image protocol encoder (`src/terminal/graphics/engine/`)
+# uses `base64` unconditionally and optional `flate2` (`zlib-rs`) under `kitty-zlib`.
+base64 = { version = "0.23.1", default-features = false, features = ["std"] }
+flate2 = { version = "1.1.10", optional = true, default-features = false, features = ["zlib-rs"] }
+cpal = { version = "0.18", optional = true }
+# MP3 decoding for the audio subsystem: pure Rust
+# (#![forbid(unsafe_code)]), no C and no FFI, MIT OR Apache-2.0.
+nanomp3 = { version = "0.2", optional = true, default-features = false, features = ["std"] }
+bitflags = "2.11"
+libc = "0.2.186"
+# Lines break on LF, CR and CRLF only, as upstream's text buffer does;
+# ropey's default `unicode_lines` would also break on VT, FF, NEL, LS and PS.
+ropey = { version = "1.6", default-features = false, features = ["simd", "cr_lines"] }
+unicode-bidi = "0.3.18"
+unicode-normalization = "0.1.25"
+unicode-segmentation = "1.13"
+unicode-width = "0.2"
+# Markdown rendering (enabled by default). 0.13.5 is the first release with
+# the fix for RUSTSEC-2026-0414, which `MarkdownOptions::wikilinks` reaches.
+pulldown-cmark = { version = "0.13.6", optional = true, default-features = false }
+# Footnote labels are numbered with the comparison pulldown-cmark uses to match
+# them (Unicode case folding). Already in the build as a pulldown-cmark
+# dependency; MIT OR Apache-2.0.
+unicase = { version = "2.9", optional = true }
+# QR code generation
+qrcode = { version = "0.15", optional = true, default-features = false, features = ["std"] }
+# Library diagnostics are subscriber-controlled and never write directly into
+# the terminal stream.
+tracing = "0.1.44"
+vt100 = { version = "0.18", optional = true }
+png = { version = "0.18", optional = true }
+zune-jpeg = { version = "0.5", optional = true }
+gif = { version = "0.14", optional = true, default-features = false, features = ["std"] }
+image-webp = { version = "0.2", optional = true }
+moxcms = { version = "0.9", optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+proptest = "1.11"
+insta = { version = "1.49", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.129"
+tempfile = "3"
+tracing-subscriber = "0.3.23"
+# PTY testing infrastructure
+portable-pty = "0.9"
+vt100 = "0.18"
+
+[[bench]]
+name = "buffer"
+harness = false
+
+[[bench]]
+name = "color"
+harness = false
+
+[[bench]]
+name = "text"
+harness = false
+
+[[bench]]
+name = "renderer"
+harness = false
+
+[[bench]]
+name = "unicode"
+harness = false
+
+[[bench]]
+name = "highlight"
+harness = false
+
+[[bench]]
+name = "workloads"
+harness = false
+
+[[bench]]
+name = "input"
+harness = false
+
+[[bench]]
+name = "surface"
+harness = false
+
+[[bench]]
+name = "markdown"
+harness = false
+required-features = ["markdown"]
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[[example]]
+name = "17_markdown"
+required-features = ["markdown"]
+
+[[example]]
+name = "18_qrcode"
+required-features = ["qrcode"]
+
+[[example]]
+name = "23_leptos_counter"
+required-features = ["framework-leptos"]
+
+[[example]]
+name = "33_split_footer"
+required-features = ["markdown"]
+
+[[example]]
+name = "62_markdown_code_blocks"
+required-features = ["markdown"]
+
+[[example]]
+name = "84_markdown_diagram"
+required-features = ["markdown"]
+
+
+[[example]]
+name = "75_native_audio"
+required-features = ["audio"]
+
+[[example]]
+name = "76_audio_capture"
+required-features = ["audio"]
+
+[[example]]
+name = "77_audio_streaming"
+required-features = ["audio"]
+
+[[example]]
+name = "80_semantic_snapshot"
+required-features = ["termctrl"]
+
+[[example]]
+name = "86_embedded_terminal"
+required-features = ["terminal-embed"]
+
+[[example]]
+name = "87_image"
+required-features = ["image"]
+
+[[example]]
+name = "92_video"
+required-features = ["video"]
+
+[[example]]
+name = "93_video_puzzle"
+required-features = ["video"]
+
+
+
+[[test]]
+name = "audio_recorder"
+required-features = ["audio"]
+
+[[test]]
+name = "baseline_pty"
+required-features = ["pty-tests"]
+
+[[test]]
+name = "embedded_terminal_reset"
+required-features = ["terminal-embed"]
+
+[[test]]
+name = "host_clipboard"
+required-features = ["host-clipboard"]
+
+[[test]]
+name = "imported_demo_input_pty"
+required-features = ["pty-tests"]
+
+[[test]]
+name = "kitty_file_transport"
+required-features = ["image"]
+
+[[test]]
+name = "kitty_transport_status"
+required-features = ["image"]
+
+[[test]]
+name = "kitty_zlib_compression"
+required-features = ["kitty-zlib"]
+
+
+
+[[test]]
+name = "qrcode_root_paths"
+required-features = ["qrcode"]
+
+[[test]]
+name = "retained_image_scroll"
+required-features = ["image"]
+
+[[test]]
+name = "review_v1_pty"
+required-features = ["pty-tests"]
+
+[[test]]
+name = "termctrl_semantic"
+required-features = ["termctrl"]
+
+[[test]]
+name = "terminal_restore_pty"
+required-features = ["pty-tests"]
+
+[[test]]
+name = "upstream_demo_parity"
+required-features = ["pty-tests"]
+
+[[test]]
+name = "video_feature"
+required-features = ["video"]
+
+[[test]]
+name = "visual_pty_test"
+required-features = ["pty-tests"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+
+[profile.release-cdylib]
+inherits = "release"
+panic = "unwind"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+
+[profile.dev]
+opt-level = 1
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+# Groups get lower priority so the individual `allow` opt-outs below win.
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+
+# Opt-outs applied to the root crate (lib, bins, examples, tests, benches).
+# We run the aggressive all+pedantic+nursery groups; the entries below are the
+# narrow, deliberate exceptions. `lib.rs` already declares the cast family as
+# intentional ("coordinate/color casts") for the library crate — these mirror
+# that decision so the example/test/bench targets, which do the same renderer
+# coordinate and color math, are held to the same bar. The non-cast entries are
+# pedantic/nursery style preferences that fire only on demo/example, test, and
+# bench code (linear demo scripts, defensive arg-parsing boilerplate, and const
+# sanity assertions). A handful also fire on library logic — `similar_names` and
+# `match_same_arms` in the terminal query and markdown code, where the names and
+# the explicit per-variant arms are the clearer form — so treat this list as a
+# style decision, not as proof that library code is lint-clean under the raw
+# groups.
+cast_possible_truncation = "allow" # intentional coordinate/color casts (see lib.rs)
+cast_sign_loss = "allow"           # intentional coordinate/color casts (see lib.rs)
+cast_possible_wrap = "allow"       # intentional coordinate/color casts (see lib.rs)
+cast_precision_loss = "allow"      # intentional color/float math (see lib.rs)
+unused_peekable = "allow"          # defensive parse_args boilerplate in examples
+unnecessary_wraps = "allow"        # io::Result parse_args signatures kept uniform
+too_many_lines = "allow"           # demos/examples are intentionally linear scripts
+const_is_empty = "allow"           # const non-empty sanity asserts in tests/examples
+similar_names = "allow"            # shader/coord math vars (x/y, u/v, dx/dy)
+many_single_char_names = "allow"   # shader/coord math vars
+manual_clamp = "allow"             # clamp panics if max<min; explicit min/max is clearer in demos
+needless_range_loop = "allow"      # 2D glyph/grid indexing reads clearer with the index
+match_same_arms = "allow"          # demo style maps keep arms explicit per variant
+module_inception = "allow"         # test submodule naming (mod tests in tests.rs)
+format_push_string = "allow"       # bench string assembly
+unreadable_literal = "allow"       # 0xRRGGBB colour literals: a separator would split a channel

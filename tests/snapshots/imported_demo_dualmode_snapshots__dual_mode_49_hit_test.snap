@@ -1,0 +1,38 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "focus_trace": [
+    "initial: current=Main Panel previous=none depth=1",
+    "tab_sidebar: current=Sidebar previous=none depth=1",
+    "tab_footer: current=Footer previous=none depth=1",
+    "click_main: current=Main Panel previous=none depth=1",
+    "overlay_open: current=Overlay previous=Main Panel depth=2",
+    "overlay_closed: current=Main Panel previous=none depth=1"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "hit_tests": [
+    "main@4,3: Main Panel",
+    "overlay@20,7: Overlay",
+    "covered_main@20,7: Overlay"
+  ],
+  "key_routes": [
+    "enter_on_main: open_overlay",
+    "esc_on_overlay: close_overlay"
+  ],
+  "non_space_cells": 370,
+  "sample_rows": [
+    "  HitRegion + FocusStack: focus=Main Panel",
+    "  ┌──────────────────────────────────────────────┐",
+    "  ┌──────────────────┐  ┌────────────────────────────────────┐",
+    ""
+  ]
+}

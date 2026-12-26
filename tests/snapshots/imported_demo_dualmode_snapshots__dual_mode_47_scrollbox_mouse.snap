@@ -1,0 +1,38 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 619,
+  "sample_rows": [
+    "Scroll offset 0 (0%) lines 1-12",
+    "  1  Line 1 — The quick brown fox jumps over the l █",
+    "  6  Line 6 — The quick brown fox jumps over the l │"
+  ],
+  "scroll_pcts": [
+    "0%",
+    "50%",
+    "100%",
+    "100%"
+  ],
+  "scrollbar_thumbs": [
+    "off=0 len=2",
+    "off=5 len=2",
+    "off=10 len=2",
+    "off=10 len=2"
+  ],
+  "visible_ranges": [
+    "1-12",
+    "25-36",
+    "49-60",
+    "49-60"
+  ]
+}

@@ -1,0 +1,37 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "copy_base64": "Y2VsbGJsaXQgT1NDIDUyIHNhbXBsZQ==",
+  "copy_payload": "cellblit OSC 52 sample",
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "log_lines": [
+    "copy -> OSC 52 suppressed (headless), payload 22 B, base64 32 B",
+    "clear -> \\x1b]52;c;!\\x07",
+    "paste parser: paste len=16 content=pasted line 📋"
+  ],
+  "non_space_cells": 296,
+  "paste_trace": [
+    "paste len=16 content=pasted line 📋"
+  ],
+  "sample_rows": [
+    "  OSC 52 Clipboard + Bracketed Paste",
+    "  Copy:  OSC 52 ; c ; base64(payload) BEL",
+    "  copy -> OSC 52 suppressed (headless), payload 22 B, base64 32 B",
+    "  paste parser: paste len=16 content=pasted line 📋"
+  ],
+  "sequence_forms": [
+    "copy: \\x1b]52;c;Y2VsbGJsaXQgT1NDIDUyIHNhbXBsZQ==\\x07",
+    "clear: \\x1b]52;c;!\\x07",
+    "paste_start: \\x1b[200~",
+    "paste_end: \\x1b[201~"
+  ]
+}

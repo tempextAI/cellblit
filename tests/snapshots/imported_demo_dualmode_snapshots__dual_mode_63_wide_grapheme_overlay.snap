@@ -1,0 +1,50 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "box_edge_samples": [
+    "4,3: |fg=#FFFFFF|bg=#225B84",
+    "16,3: |fg=#FFFFFF|bg=#225B84",
+    "28,3: |fg=#FFFFFF|bg=#225B84",
+    "30,9:家|fg=#D66777|bg=#C05263",
+    "42,9: |fg=#FFFFFF|bg=#C05263",
+    "54,9: |fg=#FFFFFF|bg=#C05263"
+  ],
+  "boxes": [
+    {
+      "h": 8,
+      "label": "50%",
+      "w": 25,
+      "x": 4,
+      "y": 3
+    },
+    {
+      "h": 8,
+      "label": "75%",
+      "w": 25,
+      "x": 30,
+      "y": 9
+    }
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "continuation_cells": 348,
+  "frames_rendered": 1,
+  "grapheme_cells": 36,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 582,
+  "sample_rows": [
+    "  Wide Grapheme Overlay | d: hide scrim | drag boxes | q: quit",
+    "  東 京 都   北 京 市   서 울 시   大 阪 府   名 古 屋   横 浜 市   上 海 市",
+    "  漢 字 テ ス ト   中 文 测 试   한 국 어   日 本 語   繁 體 中 文   简 体 中 文",
+    "  こ ん に ち は 世 界   你 好 世 界   안 녕 하 세 요   ส ส   مرحبا",
+    "  混 合 テ キ ス ト  mixed text with 漢 字  and e75%i 🎯"
+  ],
+  "scrim_on": true,
+  "wide_cells": 348
+}

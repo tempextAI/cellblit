@@ -1,0 +1,333 @@
+---
+source: tests/retained_demo_regression.rs
+expression: "format!(\"{snapshot:#}\")"
+---
+{
+  "documented_divergences": [
+    "Rust harness ports the retained demo semantics; it does not execute TypeScript imports without a JS/FFI package.",
+    "Rust keeps remove(id) as first direct id match for compatibility; RenderableHandle provides explicit object-identity removal for duplicate-id trees.",
+    "The Rust crate exposes only snake_case names: create_cli_renderer(width, height) plus CliRendererConfig helpers. The camelCase JavaScript surface belongs to the planned TypeScript compatibility layer."
+  ],
+  "tabs": [
+    {
+      "rows": [
+        "",
+        "",
+        "    Text Styling & Color Gradients",
+        "",
+        "    Bold + Italic + Underline",
+        "",
+        "    ████████████",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "samples": [
+        {
+          "bg": "#000028",
+          "bold": true,
+          "content": "T",
+          "fg": "#ffff00",
+          "italic": false,
+          "underline": true,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#000028",
+          "bold": true,
+          "content": " ",
+          "fg": "#ff6464",
+          "italic": true,
+          "underline": true,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "text"
+    },
+    {
+      "rows": [
+        "",
+        "    Basic CLI Renderer Demo",
+        "",
+        "",
+        "    ┌─Simple Box─────┐",
+        "    │                │",
+        "    │                │",
+        "    │  inside        │",
+        "    │                │",
+        "    └────────────────┘",
+        "",
+        ""
+      ],
+      "samples": [
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#14142c",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#14142c",
+          "bold": false,
+          "content": "m",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "basics"
+    },
+    {
+      "rows": [
+        "",
+        "  ┌─single───────┐",
+        "  │              │",
+        "  └──────────────┘",
+        "  ╔═double═══════╗",
+        "  ║              ║",
+        "  ╚══════════════╝",
+        "  ╭─round────────╮",
+        "  │              │",
+        "  ╰──────────────╯",
+        "  ┏━bold━━━━━━━━━┓",
+        "  ┃              ┃"
+      ],
+      "samples": [
+        {
+          "bg": "#14142c",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#14142c",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#14142c",
+          "bold": false,
+          "content": "l",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "borders"
+    },
+    {
+      "rows": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "     HIGH",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "samples": [
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": "H",
+          "fg": "#00ff00",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "zindex"
+    },
+    {
+      "rows": [
+        "",
+        "",
+        "",
+        "",
+        "        A",
+        "",
+        "    first",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "samples": [
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": "A",
+          "fg": "#aabbcc",
+          "italic": false,
+          "underline": false,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "mutation"
+    },
+    {
+      "rows": [
+        "",
+        "",
+        "",
+        "",
+        "    callback",
+        "",
+        "    calls=1",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "samples": [
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": " ",
+          "fg": "#ffffff",
+          "italic": false,
+          "underline": false,
+          "x": 5,
+          "y": 5
+        },
+        {
+          "bg": "#000028",
+          "bold": false,
+          "content": "b",
+          "fg": "#008813",
+          "italic": false,
+          "underline": false,
+          "x": 8,
+          "y": 4
+        }
+      ],
+      "size": [
+        64,
+        20
+      ],
+      "tab": "callbacks"
+    }
+  ],
+  "upstream_demo": "packages/examples/src/opentui-demo.ts",
+  "upstream_head": "da5507e1b3d637b946a12b71fb47d112b5d38393"
+}

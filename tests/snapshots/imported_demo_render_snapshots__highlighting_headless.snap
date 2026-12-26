@@ -1,0 +1,30 @@
+---
+source: tests/imported_demo_render_snapshots.rs
+expression: extract_highlighting_snapshot(&json)
+---
+{
+  "config": {
+    "max_frames": 1,
+    "theme": "Dark"
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 100
+  },
+  "non_space_cells": 581,
+  "sample_rows": [
+    "  Syntax Highlighting Demo - Theme: Dark (1-4 switch, q quit)",
+    "   1",
+    "   7 }",
+    "  14     }",
+    "  21     let float = 3.14e-2;"
+  ],
+  "style_samples": [
+    "1,0: |fg=#F8F8F2|bg=#282A36",
+    "1,2: |fg=#6272A4|bg=#282A36",
+    "5,3:/|fg=#6272A4|bg=#00000000",
+    "4,8: |fg=#6272A4|bg=#282A36",
+    "12,17: |fg=#FFFFFF|bg=#282A36"
+  ]
+}

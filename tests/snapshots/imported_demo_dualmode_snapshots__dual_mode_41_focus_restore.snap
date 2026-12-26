@@ -1,0 +1,28 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "focus_states": [
+    "focus_main: focus_idx=0 overlay=false ring=Main Panel@2,2 56x6",
+    "tab_sidebar: focus_idx=1 overlay=false ring=Sidebar@2,9 18x5",
+    "tab_footer: focus_idx=2 overlay=false ring=Footer@22,9 36x5",
+    "tab_wrap_main: focus_idx=0 overlay=false ring=Main Panel@2,2 56x6",
+    "overlay_open_saved_main: focus_idx=0 overlay=true ring=overlay@10,3 saved_focus=0",
+    "overlay_closed_restored_main: focus_idx=0 overlay=false ring=Main Panel@2,2 56x6"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 403,
+  "sample_rows": [
+    "  overlay_closed_restored_main",
+    "  ║│════════════════════════════════════════════════════│║",
+    "  │────────────────│  │──────────────────────────────────│"
+  ]
+}

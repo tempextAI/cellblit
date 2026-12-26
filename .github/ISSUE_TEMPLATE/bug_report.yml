@@ -1,0 +1,50 @@
+name: Bug report
+description: Report behaviour that differs from the documented contract.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the smallest reproducible example. Do not include credentials, private terminal output, or customer data.
+  - type: input
+    id: version
+    attributes:
+      label: cellblit version
+      description: Include the crate version or the commit identifier.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and terminal
+      description: Include the operating system, architecture, terminal, and Rust version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest sequence that shows the problem.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screen output
+      description: Remove credentials, private paths, and terminal content that should remain private.

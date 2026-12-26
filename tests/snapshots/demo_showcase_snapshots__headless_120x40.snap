@@ -1,0 +1,25 @@
+---
+source: tests/demo_showcase_snapshots.rs
+expression: snapshot
+---
+{
+  "config": {
+    "cap_preset": "Auto",
+    "fps_cap": 60,
+    "seed": 0
+  },
+  "first_frame_dirty": 4800,
+  "frames_rendered": 10,
+  "headless_size": {
+    "height": 40,
+    "width": 120
+  },
+  "last_frame_dirty": 57,
+  "layout_mode": "Full",
+  "sentinels": {
+    "content_hash": "dccb8f4df525eab2",
+    "occupied_cells": 2092,
+    "section": "Overview",
+    "top_bar": "OpenTUIShowcaseOverview[Normal] Sidebar"
+  }
+}

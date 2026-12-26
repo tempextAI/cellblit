@@ -1,0 +1,46 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "lines_rendered": 17,
+  "narrow_lines_rendered": 19,
+  "narrow_sample_rows": [
+    "  世 界  Markdown",
+    "  概 要",
+    "  重 要  text"
+  ],
+  "non_empty_cells": 450,
+  "non_space_cells": 450,
+  "sample_rows": [
+    "  CellBlit Markdown Renderer",
+    "  Features",
+    "  • Multi-layer SurfaceStack"
+  ],
+  "styled_run_samples": [
+    "heading: 'C' fg=#FF6B6B y=0",
+    "bold: 'C' fg=#FF6B6B y=0 bold=true italic=false",
+    "italic: 'i' fg=#FFFFFF y=1 bold=false italic=true"
+  ],
+  "table_sample_rows": [
+    "",
+    "  Surface │Status│Cells│",
+    "  renderer│ready │ 1920│",
+    "  markdown│ready │   64│",
+    "  tables  │ new  │    8│",
+    "",
+    "table_lines=6"
+  ],
+  "theme_samples": [
+    "dark: h1 'C' fg=#FF6B6B bg=#0F1220",
+    "light: h1 'C' fg=#8F1F1F bg=#F5F6F8"
+  ]
+}

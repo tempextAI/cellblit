@@ -1,0 +1,56 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "binding_count": 11,
+  "binding_samples": [
+    "↑ | cursor_up | Move cursor up one line",
+    "↓ | cursor_down | Move cursor down one line",
+    "← | cursor_left | Move cursor left one char",
+    "→ | cursor_right | Move cursor right one char",
+    "Ctrl+C | quit | Exit the application",
+    "Ctrl+S | save | Save current file",
+    "Ctrl+Z | undo | Undo last edit",
+    "Ctrl+Y | redo | Redo last undone edit",
+    "Ctrl+F | find | Open find dialog",
+    "Ctrl+G | find_next | Find next occurrence",
+    "Ctrl+P | palette | Open command palette"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "leader_samples": [
+    "SPC -> pending",
+    "SPC f pending",
+    "SPC f f -> find_file",
+    "SPC -> pending",
+    "SPC w pending",
+    "SPC -> pending",
+    "SPC z -> (unbound)",
+    "(no leader) z (leader inactive)"
+  ],
+  "non_space_cells": 970,
+  "prompt_rows": [
+    " Ctrl+F            f╭──────────────────────────────────────╮",
+    " Ctrl+G            f│:write buffer▏                        │",
+    " Ctrl+P            p╰──────────────────────────────────────╯"
+  ],
+  "resolution_samples": [
+    "Ctrl+C -> quit",
+    "Ctrl+S -> save",
+    "↑ -> cursor_up",
+    "Ctrl+X -> (unbound)",
+    "Ctrl+Shift+A -> (unbound)"
+  ],
+  "sample_rows": [
+    " Keymap — Key Binding Registry",
+    " KEY               ACTION        DESCRIPTION                 LEADER (SPC)",
+    " ↑                 cursor_up     Move cursor up one line     SPC f f  find_file"
+  ]
+}

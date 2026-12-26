@@ -1,0 +1,24 @@
+---
+source: tests/demo_showcase_snapshots.rs
+expression: snapshot
+---
+{
+  "config": {
+    "cap_preset": "NoHyperlinks"
+  },
+  "effective_caps": {
+    "focus": true,
+    "hyperlinks": false,
+    "mouse": true,
+    "sync_output": true,
+    "truecolor": true
+  },
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "layout_mode": "Full",
+  "warnings": [
+    "hyperlinks (preset)"
+  ]
+}

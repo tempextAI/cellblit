@@ -1,0 +1,40 @@
+---
+source: tests/imported_demo_visual_snapshots.rs
+expression: extract_styles_snapshot(&json)
+---
+{
+  "attribute_samples": [
+    "N|fg=#FFFFFF|bg=#10131A|attrs=none",
+    "B|fg=#FFFFFF|bg=#10131A|attrs=bold",
+    "I|fg=#FFFFFF|bg=#10131A|attrs=italic",
+    "U|fg=#FFFFFF|bg=#10131A|attrs=underline",
+    "D|fg=#FFFFFF|bg=#10131A|attrs=dim",
+    "I|fg=#FFFFFF|bg=#10131A|attrs=inverse"
+  ],
+  "background_samples": [
+    "W|fg=#FFFFFF|bg=#000000|attrs=none",
+    "B|fg=#000000|bg=#FFFFFF|attrs=none",
+    "B|fg=#1E3799|bg=#FBC531|attrs=none"
+  ],
+  "combined_samples": [
+    "B|fg=#FFFFFF|bg=#10131A|attrs=bold+italic",
+    "B|fg=#FFFFFF|bg=#10131A|attrs=bold+underline",
+    "B|fg=#FFFFFF|bg=#10131A|attrs=bold+italic+underline"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 381,
+  "sample_rows": [
+    "                                Text Styles Demo",
+    "  Normal text           Bold text             Italic text",
+    "  Bold + Italic           Bold + Underline          Bold + Italic + Underline",
+    "  Red bold        Green italic        Blue underline        Yellow inverse",
+    "  White on Black          Black on White        Blue on Yellow"
+  ]
+}

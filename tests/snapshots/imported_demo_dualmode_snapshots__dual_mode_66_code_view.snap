@@ -1,0 +1,31 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "diagnostics": 3,
+  "frames_rendered": 1,
+  "gutter_width": 6,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "line_count": 39,
+  "non_space_cells": 617,
+  "sample_rows": [
+    "   1  /// A user record kept by the manager.",
+    "   2  #[derive(Debug, Clone)]",
+    "   6 +    email: Option<String>,",
+    " x   21  error text should name the failing field",
+    " j/k or arrows: scroll | q: quit"
+  ],
+  "style_samples": [
+    "6,1:/|fg=#6272A4|bg=#282A36",
+    "5,6:+|fg=#22C55E|bg=#1A4D1A",
+    "1,20:x|fg=#EF4444|bg=#282A36"
+  ],
+  "visible_lines": "0..18"
+}

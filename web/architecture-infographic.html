@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en"
+      data-infographic-version="0.39.2"
+      data-infographic-edition="2024"
+      data-infographic-msrv="1.100"
+      data-infographic-src-files="628"
+      data-infographic-src-lines="253171"
+      data-infographic-examples="91"
+      data-infographic-svgs="20"
+      data-infographic-features="15"
+      data-infographic-wasm-bytes="780190">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const saved = localStorage.getItem("cellblit-infographic-scheme");
+  if (saved === "light" || saved === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = saved;
+  }
+} catch (_) {}
+</script>
+<title>CellBlit v0.39.2 — Official Architecture Explainer Infographic</title>
+<style>
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#FAF8F2, #0B0E13);
+  --panel: light-dark(#F2EFE6, #121720);
+  --surface: light-dark(#E8E4D8, #19202C);
+  --border: light-dark(#CCC6B8, #283344);
+  --border-strong: light-dark(#8F8878, #4B5B73);
+  --text: light-dark(#14171C, #EEF1F6);
+  --muted: light-dark(#4B525C, #97A3B5);
+
+  /* Four layer semantic colors — audited for WCAG AA/AAA in both polarities */
+  --layer-a: light-dark(#1B6B63, #43B8AD);
+  --layer-a-bg: light-dark(#E4F2F0, #102527);
+  --layer-b: light-dark(#2457A0, #66A3F5);
+  --layer-b-bg: light-dark(#E6EFFA, #122136);
+  --layer-c: light-dark(#A8421B, #EB8349);
+  --layer-c-bg: light-dark(#F9ECE6, #2A1B14);
+  --layer-d: light-dark(#67429C, #B692F6);
+  --layer-d-bg: light-dark(#F0EAF9, #20172E);
+
+  --ok: light-dark(#1F6B4C, #52B888);
+  --warn: light-dark(#94540B, #E2A33E);
+  --danger: light-dark(#AD2E32, #E66D72);
+  --accent: var(--layer-b);
+  --accent-ink: light-dark(#FCFBF7, #0B0E13);
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, ui-monospace, monospace;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  color: var(--text);
+}
+
+:where(a:any-link, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1260px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* Sticky Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 94%, var(--panel) 6%);
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  padding-block: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--layer-b);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  flex: none;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--panel) 80%, var(--accent) 20%);
+  color: var(--accent);
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .nav-links a,
+  .tab-btn {
+    min-height: 44px;
+  }
+}
+
+/* Hero Summary */
+.hero {
+  padding-block: 28px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 35px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 26ch;
+}
+
+.hero p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 62ch;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.layer-legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+.legend-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  text-align: center;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.legend-chip.a { color: var(--layer-a); background: var(--layer-a-bg); }
+.legend-chip.b { color: var(--layer-b); background: var(--layer-b-bg); }
+.legend-chip.c { color: var(--layer-c); background: var(--layer-c-bg); }
+.legend-chip.d { color: var(--layer-d); background: var(--layer-d-bg); }
+
+.legend-text strong {
+  color: var(--text);
+}
+
+.legend-text span {
+  color: var(--muted);
+}
+
+/* Sections */
+.section {
+  padding-block: 28px 36px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+
+.svg-label-knockout {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 25px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 66ch;
+}
+
+/* Section 1: Interactive 4-Layer Architecture Map */
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.svg-stage {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arch-node {
+  cursor: pointer;
+}
+
+.arch-node rect.node-box {
+  stroke-width: 1.25;
+}
+
+.arch-node:hover rect.node-box,
+.arch-node[aria-pressed="true"] rect.node-box {
+  stroke-width: 2.4;
+}
+
+.arch-node[aria-pressed="true"] rect.node-box {
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.18));
+}
+
+.inspector {
+  min-width: 0;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+}
+
+.inspector-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.inspector h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+}
+
+.inspector-summary {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.inspector-dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.inspector-dl > div {
+  min-width: 0;
+}
+
+.inspector-dl dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.inspector-dl dd {
+  margin: 0;
+  font-size: 13.5px;
+  min-width: 0;
+}
+
+.inspector-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.inspector-list li {
+  margin-bottom: 4px;
+}
+
+.inspector-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Section 2: Interactive Runtime Execution Tracer */
+.tabs-wrap {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  --fade-size: 2rem;
+  scroll-padding-inline: var(--fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+}
+
+@supports (animation-timeline: scroll()) {
+  .tablist {
+    animation: reveal-fade-start linear both, hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .tablist {
+    transition: --fade-start 0.2s, --fade-end 0.2s;
+  }
+  .tablist.more-start {
+    --fade-start: var(--fade-size);
+  }
+  .tablist.more-end {
+    --fade-end: var(--fade-size);
+  }
+}
+
+@keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
+@keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
+
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 12px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--text);
+}
+
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 3px solid var(--accent);
+}
+
+.flow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.flow-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.step-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-detail-grid {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.flow-step-info h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.flow-step-info p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.flow-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  font-size: 13px;
+}
+
+.flow-kv dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flow-kv dd {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.step-list-ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.step-list-btn {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 28px 82px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.step-list-btn[aria-current="step"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--panel) 84%, var(--accent) 16%);
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Section 3: Comparison */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.compare-col {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.compare-col h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compare-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.compare-col svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.compare-facts {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.compare-facts li {
+  margin-bottom: 5px;
+}
+
+/* Section 4 & 6: Responsive Filterable Tables */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.search-input {
+  min-height: 34px;
+  width: min(320px, 100%);
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  container-type: inline-size;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  text-align: left;
+  padding: 11px 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+tbody th {
+  color: var(--text);
+  background: var(--panel);
+  font-weight: 600;
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+@container (width < 640px) {
+  .responsive-stack table,
+  .responsive-stack thead,
+  .responsive-stack tbody,
+  .responsive-stack tr,
+  .responsive-stack th,
+  .responsive-stack td {
+    display: block;
+  }
+  .responsive-stack thead {
+    display: none;
+  }
+  .responsive-stack tbody tr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .responsive-stack tbody th,
+  .responsive-stack tbody td {
+    padding: 4px 0;
+    border-bottom: 0;
+    background: transparent;
+  }
+  .responsive-stack tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.empty-state {
+  padding: 18px 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Section 5: Build Profiles & API Adoption Selector */
+.identity-summary {
+  margin-bottom: 20px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.profile-list {
+  display: grid;
+  gap: 8px;
+}
+
+.profile-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.profile-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.profile-btn[aria-pressed="true"] {
+  border-color: var(--layer-b);
+  background: color-mix(in srgb, var(--panel) 84%, var(--layer-b) 16%);
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.profile-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.profile-preview {
+  min-width: 0;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+}
+
+.profile-preview h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.profile-preview p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.pre-box {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.footnote-box {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill.ok {
+  color: var(--ok);
+  border: 1px solid color-mix(in srgb, var(--ok) 55%, var(--border));
+}
+
+.status-pill.warn {
+  color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 55%, var(--border));
+}
+
+/* Native Glossary <dialog> */
+dialog.glossary-dialog {
+  width: min(640px, calc(100vw - 24px));
+  padding: 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+}
+
+dialog.glossary-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.glossary-dialog::backdrop {
+  background: rgb(0 0 0 / 0.52);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-head input {
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  outline: none;
+}
+
+.glossary-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 14px;
+  max-height: min(420px, 65vh);
+  overflow-y: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.glossary-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  padding-bottom: 8px;
+}
+
+.glossary-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.glossary-term {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.glossary-cs {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+}
+
+.glossary-def {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 22px 34px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+  .header-bar .brand-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+  }
+  .hero,
+  .blueprint-grid,
+  .flow-detail-grid,
+  .compare-grid,
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layer-legend,
+  .inspector,
+  .profile-preview {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 680px) {
+  .header-bar {
+    gap: 8px;
+  }
+  .nav-links,
+  .header-bar .brand-tag {
+    display: none;
+  }
+  .brand-title {
+    font-size: 13.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-actions .btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .flow-kv {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .site-header,
+  .header-actions,
+  .flow-controls,
+  .table-toolbar {
+    display: none;
+  }
+  :root {
+    color-scheme: light;
+  }
+  .section {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">OT</span>
+      <span class="brand-title">CellBlit Architecture</span>
+      <span class="brand-tag">v0.39.2</span>
+    </div>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#blueprint">4-Layer Map</a></li>
+        <li><a href="#tracer">Tracer</a></li>
+        <li><a href="#compare">vs. Full Redraw</a></li>
+        <li><a href="#ownership">Modules</a></li>
+        <li><a href="#profiles">Build Profiles</a></li>
+        <li><a href="#verification">Verification</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn" id="glossary-btn" aria-label="Open Computer Science Glossary (Cmd+K)">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <span>Glossary</span>
+      </button>
+      <button type="button" class="btn" id="scheme-btn" aria-label="Toggle light or dark color scheme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor" stroke="none"/></svg>
+        <span id="scheme-label">Light</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Plain-Language Executive Summary -->
+  <section class="hero">
+    <div>
+      <h1 id="main-heading" tabindex="-1">How the Four-Layer CellBlit Engine Works</h1>
+      <p>
+        This official explainer maps the four Rust layers inside <code>cellblit</code>: renderer first, framework second.
+        Applications can adopt any layer independently, from a bare double-buffered cell grid up to multi-layer compositing, streaming Markdown, in-tree terminal graphics, and a retained component tree.
+      </p>
+      <div class="hero-meta" aria-label="Verified release baseline">
+        <span class="status-pill ok">CellBlit v0.39.2</span>
+        <span class="brand-tag">Rust 1.100 · Edition 2024</span>
+        <span class="brand-tag">628 Library Files · 253,171 Lines</span>
+        <span class="brand-tag">91 Examples · 20 PTY SVGs · 5,300+ Tests</span>
+      </div>
+    </div>
+    <div class="layer-legend" aria-label="Four-layer engine summary">
+      <div class="legend-row">
+        <span class="legend-chip d">Layer D</span>
+        <div class="legend-text"><strong>High-Level Consumers &amp; Adapters</strong> <span>— <code>retained/</code> (<code>CliRenderer</code> + 25 renderables), <code>markdown/</code>, <code>highlight/</code>, <code>image/</code>, <code>video</code>, <code>audio/</code>, <code>qrcode/</code>, <code>report/</code>, <code>projection/</code>, <code>framework/</code>, and the WebAssembly demo.</span></div>
+      </div>
+      <div class="legend-row">
+        <span class="legend-chip c">Layer C</span>
+        <div class="legend-text"><strong>Composition, Text &amp; Effects</strong> <span>— <code>surface/</code> (<code>SurfaceStack</code>, Porter-Duff blend, <code>SplitPane</code>, <code>ScrollView</code>), <code>text/</code> (rope-backed editor, extmarks, tables), <code>unicode/</code> (Unicode 17, BiDi), <code>animation/</code>, and <code>post/</code>.</span></div>
+      </div>
+      <div class="legend-row">
+        <span class="legend-chip b">Layer B</span>
+        <div class="legend-text"><strong>Rendering Engine Core</strong> <span>— <code>buffer/</code> (<code>OptimizedBuffer</code>, sanitize-before-fit, bounded stacks), <code>grapheme_pool/</code> + <code>link.rs</code>, <code>renderer/</code> (<code>BufferDiff</code>, DECSTBM scroll, <code>HitGrid</code>, <code>GpuFrameExport</code>), and <code>ansi/</code>.</span></div>
+      </div>
+      <div class="legend-row">
+        <span class="legend-chip a">Layer A</span>
+        <div class="legend-text"><strong>Platform I/O, Input &amp; Graphics</strong> <span>— <code>terminal/</code> (Unix/Windows raw mode, <code>RawModeGuard</code>, capability probes, in-tree Kitty/Sixel/iTerm2 encoder), <code>input/</code> (<code>InputPump</code>, <code>ProbeFilter</code>, <code>StdinParser</code>), <code>clipboard/</code>, and <code>termctrl/</code>.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Interactive 4-Layer Architecture Blueprint -->
+  <section id="blueprint" class="section">
+    <div class="section-head">
+      <h2>1. Interactive Four-Layer Blueprint</h2>
+      <p>
+        Select any block in the diagram to inspect its computer-science role, source modules,
+        owned guarantees, and strict non-responsibilities. Dashed lines mark compile-time and safety boundaries.
+      </p>
+    </div>
+
+    <div class="blueprint-grid">
+      <div class="svg-stage">
+        <svg id="blueprint-svg" viewBox="0 0 820 572" role="img" aria-label="Interactive four-layer architecture diagram showing Layer D High-Level Consumers, Layer C Composition and Text, Layer B Rendering Engine Core, and Layer A Platform I/O, Input, and In-Tree Graphics">
+          <title>Four-Layer CellBlit Architecture Blueprint with core isolation and unsafe-code boundaries</title>
+
+          <!-- Dependency arrows (drawn behind boxes) -->
+          <g stroke="var(--border-strong)" stroke-width="1.4" fill="none">
+            <!-- Layer D -> Layer C -->
+            <path d="M212 90 L212 128"/>
+            <path d="M608 90 L608 128"/>
+            <!-- Layer D horizontal: content -> retained -->
+            <path d="M420 58 L402 58" stroke="var(--layer-d)" stroke-width="1.5"/>
+            <polygon points="407,54 400,58 407,62" fill="var(--layer-d)" stroke="none"/>
+            <!-- Layer C horizontal: text -> surface -->
+            <path d="M420 168 L402 168" stroke="var(--layer-c)" stroke-width="1.5"/>
+            <polygon points="407,164 400,168 407,172" fill="var(--layer-c)" stroke="none"/>
+            <!-- Layer C -> Layer B across Firewall 1 -->
+            <path d="M166 208 L166 254"/>
+            <path d="M446 208 L446 254"/>
+            <path d="M688 208 L688 254"/>
+            <!-- Layer B horizontal pipeline: buffer -> diff -> ansi -->
+            <path d="M316 292 L330 292" stroke="var(--layer-b)" stroke-width="1.5"/>
+            <polygon points="324,288 331,292 324,296" fill="var(--layer-b)" stroke="none"/>
+            <path d="M564 292 L578 292" stroke="var(--layer-b)" stroke-width="1.5"/>
+            <polygon points="572,288 579,292 572,296" fill="var(--layer-b)" stroke="none"/>
+            <!-- Layer B -> Layer A across Firewall 2 -->
+            <path d="M166 334 L166 392"/>
+            <path d="M446 334 L446 392"/>
+            <path d="M688 334 L688 392"/>
+            <!-- Feedback loop: input -> upper layers -->
+            <path d="M446 476 L446 502"/>
+            <path d="M212 476 L212 502"/>
+            <path d="M688 476 L688 502"/>
+          </g>
+
+          <!-- LAYER D: High-Level Cell Producers & Adapters -->
+          <text class="svg-label-knockout" x="16" y="18" fill="var(--layer-d)" font-family="var(--font-mono)" font-size="11" font-weight="700">LAYER D · HIGH-LEVEL CELL PRODUCERS, RETAINED UI &amp; ADAPTERS</text>
+          <g class="arch-node" data-node="d-retained" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="16" y="26" width="384" height="64" rx="8" fill="var(--layer-d-bg)" stroke="var(--layer-d)"/>
+            <text x="30" y="47" fill="var(--layer-d)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">retained/ &amp; framework/ (220 files)</text>
+            <text x="30" y="65" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">CliRenderer, 25 Renderables &amp; Leptos / Dioxus Traits</text>
+            <text x="30" y="81" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.2">ScrollBox · Input · Textarea · Select · SlotRegistry</text>
+          </g>
+          <g class="arch-node" data-node="d-content" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="420" y="26" width="384" height="64" rx="8" fill="var(--layer-d-bg)" stroke="var(--layer-d)"/>
+            <text x="434" y="47" fill="var(--layer-d)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">markdown/ · highlight/ · media · report/ · projection/</text>
+            <text x="434" y="65" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Streaming GFM, Media Codecs, Reports &amp; WASM Host</text>
+            <text x="434" y="81" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.2">pulldown-cmark · PNG/JPEG/WebP/MP3 · WCAG ReportCard</text>
+          </g>
+
+          <!-- LAYER C: Composition, Text & Effects -->
+          <text class="svg-label-knockout" x="16" y="118" fill="var(--layer-c)" font-family="var(--font-mono)" font-size="11" font-weight="700">LAYER C · MULTI-LAYER COMPOSITING, TEXT EDITING, UNICODE 17 &amp; EFFECTS</text>
+          <g class="arch-node" data-node="c-surface" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="16" y="128" width="384" height="80" rx="8" fill="var(--layer-c-bg)" stroke="var(--layer-c)"/>
+            <text x="30" y="149" fill="var(--layer-c)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">surface/ · animation/ · post/ (20 files)</text>
+            <text x="30" y="167" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">SurfaceStack, Porter-Duff Blending &amp; Timelines</text>
+            <text x="30" y="184" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.3">Alpha / Add / Multiply · SplitPane · ScrollView</text>
+            <text x="30" y="198" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">Color matrices · BloomEffect · 6 stateful filters</text>
+          </g>
+          <g class="arch-node" data-node="c-text" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="420" y="128" width="384" height="80" rx="8" fill="var(--layer-c-bg)" stroke="var(--layer-c)"/>
+            <text x="434" y="149" fill="var(--layer-c)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">text/ &amp; unicode/ (73 files)</text>
+            <text x="434" y="167" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Rope Editor, Extmarks, Tables &amp; Unicode 17 Engine</text>
+            <text x="434" y="184" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.3">TextBuffer · EditBuffer · EditorView · CodeView</text>
+            <text x="434" y="198" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">WidthProfile · Graphemes · CJK · BiDi · NFC/NFD</text>
+          </g>
+
+          <!-- BOUNDARY 1 -->
+          <line x1="16" y1="232" x2="804" y2="232" stroke="var(--layer-b)" stroke-width="1.35" stroke-dasharray="6 4"/>
+          <text class="svg-label-knockout" x="800" y="225" text-anchor="end" fill="var(--layer-b)" font-family="var(--font-mono)" font-size="9.4" font-weight="700">BOUNDARY 1 (Renderer-First Core) · Lower engine never imports retained widgets, Markdown, or media decoders</text>
+
+          <!-- LAYER B: Rendering Engine Core -->
+          <text class="svg-label-knockout" x="16" y="250" fill="var(--layer-b)" font-family="var(--font-mono)" font-size="11" font-weight="700">LAYER B · RENDERING ENGINE CORE (CELLS, POOLS, DIFFING &amp; ANSI ENCODING)</text>
+          <g class="arch-node" data-node="b-buffer" role="button" tabindex="0" aria-pressed="true">
+            <rect class="node-box" x="16" y="258" width="300" height="82" rx="8" fill="var(--layer-b-bg)" stroke="var(--layer-b)"/>
+            <text x="28" y="279" fill="var(--layer-b)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">buffer/ · cell/ · color/ · pools (53 files)</text>
+            <text x="28" y="297" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">OptimizedBuffer &amp; Bounded Pools</text>
+            <text x="28" y="314" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">Rgba f32 · Scissor/Opacity (cap 256)</text>
+            <text x="28" y="328" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">GraphemePool · LinkPolicy · sanitize</text>
+          </g>
+          <g class="arch-node" data-node="b-diff" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="330" y="258" width="234" height="82" rx="8" fill="var(--layer-b-bg)" stroke="var(--layer-b)"/>
+            <text x="342" y="279" fill="var(--layer-b)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">renderer/ (48 files)</text>
+            <text x="342" y="297" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Diff, Scroll &amp; Present</text>
+            <text x="342" y="314" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">BufferDiff · DECSTBM · HitGrid</text>
+            <text x="342" y="328" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">ThreadedRenderer · GpuExport</text>
+          </g>
+          <g class="arch-node" data-node="b-ansi" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="578" y="258" width="226" height="82" rx="8" fill="var(--layer-b-bg)" stroke="var(--layer-b)"/>
+            <text x="590" y="279" fill="var(--layer-b)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">ansi/ (18 files)</text>
+            <text x="590" y="297" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Delta AnsiWriter</text>
+            <text x="590" y="314" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">Delta SGR · TrueColor/256/16</text>
+            <text x="590" y="328" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">DEC 2026 Sync · OSC 8/9/52</text>
+          </g>
+
+          <!-- BOUNDARY 2 -->
+          <line x1="16" y1="364" x2="804" y2="364" stroke="var(--layer-a)" stroke-width="1.35" stroke-dasharray="6 4"/>
+          <text class="svg-label-knockout" x="800" y="357" text-anchor="end" fill="var(--layer-a)" font-family="var(--font-mono)" font-size="9.4" font-weight="700">BOUNDARY 2 (Unsafe Quarantine) · unsafe_code = "deny" at root; forbid on pure-safe modules; FFI strictly in OS I/O</text>
+
+          <!-- LAYER A: Platform I/O, Input & In-Tree Graphics -->
+          <text class="svg-label-knockout" x="16" y="382" fill="var(--layer-a)" font-family="var(--font-mono)" font-size="11" font-weight="700">LAYER A · TERMINAL LIFECYCLE, CHUNK-INVARIANT INPUT &amp; IN-TREE GRAPHICS</text>
+          <g class="arch-node" data-node="a-terminal" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="16" y="392" width="300" height="84" rx="8" fill="var(--layer-a-bg)" stroke="var(--layer-a)"/>
+            <text x="28" y="413" fill="var(--layer-a)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">terminal/ Lifecycle &amp; Loop</text>
+            <text x="28" y="431" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Raw Mode, Caps &amp; Drop Restore</text>
+            <text x="28" y="448" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">POSIX termios/ioctl · Win32 Console</text>
+            <text x="28" y="463" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">Opt-in SIGWINCH/SIGTSTP · Split footer</text>
+          </g>
+          <g class="arch-node" data-node="a-input" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="330" y="392" width="234" height="84" rx="8" fill="var(--layer-a-bg)" stroke="var(--layer-a)"/>
+            <text x="342" y="413" fill="var(--layer-a)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">input/ (39 files)</text>
+            <text x="342" y="431" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">InputPump &amp; Parsers</text>
+            <text x="342" y="448" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">ProbeFilter · Kitty CSI u</text>
+            <text x="342" y="463" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">SGR Mouse · Paste Cap · Esc</text>
+          </g>
+          <g class="arch-node" data-node="a-graphics" role="button" tabindex="0" aria-pressed="false">
+            <rect class="node-box" x="578" y="392" width="226" height="84" rx="8" fill="var(--layer-a-bg)" stroke="var(--layer-a)"/>
+            <text x="590" y="413" fill="var(--layer-a)" font-family="var(--font-mono)" font-size="10.5" font-weight="700">graphics/ · clipboard/ · termctrl/</text>
+            <text x="590" y="431" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="600">Protocols &amp; Host Bridges</text>
+            <text x="590" y="448" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">In-tree Kitty · Sixel · iTerm2</text>
+            <text x="590" y="463" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.1">OSC 52 + Local Clip · NDJSON</text>
+          </g>
+
+          <!-- Output Strip -->
+          <rect x="16" y="502" width="788" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="410" y="525" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="12" font-weight="700">Output Targets: POSIX / Windows PTY · Headless Test / SVG Capture · Structured GPU Frame Export · Browser WebAssembly (xterm.js)</text>
+          <text x="410" y="544" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="9.5">Zero bytes emitted on unchanged frames · 120 fps target (&lt;= 8.33 ms) · Guaranteed cooked-mode cleanup on drop or panic</text>
+        </svg>
+      </div>
+
+      <aside class="inspector" id="node-inspector" aria-live="polite">
+        <div class="inspector-badge-row">
+          <span class="legend-chip b" id="ins-layer-chip">Layer B</span>
+          <span class="brand-tag" id="ins-repo-tag">src/buffer/</span>
+        </div>
+        <h3 id="ins-title"></h3>
+        <p class="inspector-summary" id="ins-summary"></p>
+
+        <dl class="inspector-dl">
+          <div>
+            <dt>Standard Computer Science Equivalent</dt>
+            <dd id="ins-cs"></dd>
+          </div>
+          <div>
+            <dt>What This Component Owns</dt>
+            <dd><ul class="inspector-list" id="ins-owns"></ul></dd>
+          </div>
+          <div>
+            <dt>What This Component Must Never Own</dt>
+            <dd><ul class="inspector-list" id="ins-not"></ul></dd>
+          </div>
+          <div>
+            <dt>Concrete Interface &amp; Verified Metrics</dt>
+            <dd><pre class="inspector-code" id="ins-contract"></pre></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Data-Flow & Execution Tracer -->
+  <section id="tracer" class="section">
+    <div class="section-head">
+      <h2>2. Step-by-Step Runtime Data-Flow Tracer</h2>
+      <p>
+        Select one of seven real operations below and step through how data crosses the four layers.
+        Every stage transforms typed data cleanly across an explicit boundary.
+      </p>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tablist" role="tablist" aria-label="Runtime execution traces">
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-present" aria-selected="true" data-flow="present">1. Frame Present &amp; Diff (DEC 2026)</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-scroll" aria-selected="false" data-flow="scroll">2. Fast Scroll (DECSTBM Hunks)</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-input" aria-selected="false" data-flow="input">3. Input &amp; Probe Separation</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-safety" aria-selected="false" data-flow="safety">4. Untrusted Text &amp; OSC 8 Guard</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-graphics" aria-selected="false" data-flow="graphics">5. In-Tree Kitty &amp; Sixel Graphics</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-teardown" aria-selected="false" data-flow="teardown">6. Panic &amp; Signal Restoration</button>
+        <button type="button" class="tab-btn" role="tab" id="flow-tab-wasm" aria-selected="false" data-flow="wasm">7. Browser WebAssembly Frame</button>
+      </div>
+    </div>
+
+    <div class="flow-controls">
+      <div class="flow-btns">
+        <button type="button" class="btn" id="flow-prev">Previous Step</button>
+        <button type="button" class="btn" id="flow-next">Next Step</button>
+        <button type="button" class="btn" id="flow-play" aria-pressed="false">Auto-Step</button>
+      </div>
+      <span class="step-counter" id="flow-counter">Step 1 of 5</span>
+    </div>
+
+    <div class="svg-stage">
+      <svg id="flow-svg" viewBox="0 0 980 124" role="img" aria-label="Five-step horizontal pipeline diagram for the selected runtime trace"></svg>
+    </div>
+
+    <div class="flow-detail-grid" role="tabpanel" id="flow-tabpanel" aria-labelledby="flow-tab-present">
+      <div class="flow-step-info">
+        <div class="inspector-badge-row">
+          <span class="legend-chip b" id="flow-step-layer">Layer B</span>
+          <span class="brand-tag" id="flow-step-crate">src/buffer/</span>
+        </div>
+        <h3 id="flow-step-title"></h3>
+        <p id="flow-step-desc"></p>
+        <dl class="flow-kv">
+          <div>
+            <dt>Input Type / Event</dt>
+            <dd id="flow-step-in"></dd>
+          </div>
+          <div>
+            <dt>Output / Guarantee</dt>
+            <dd id="flow-step-out"></dd>
+          </div>
+        </dl>
+      </div>
+      <div>
+        <ol class="step-list-ol" id="flow-step-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Full-Redraw Loop vs. CellBlit Diff Engine -->
+  <section id="compare" class="section">
+    <div class="section-head">
+      <h2>3. Architecture Comparison: Naive Full-Redraw Loop vs. CellBlit</h2>
+      <p>
+        Simple terminal libraries repaint whole frames, mix layout with escape encoding, and leave terminals broken after panics or partial escape reads.
+        <code>cellblit</code> isolates cell storage, diffing, encoding, and terminal ownership into verifiable layers.
+      </p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col">
+        <h3>
+          <span>Naive Immediate / Full-Redraw TUI Loop</span>
+          <span class="status-pill warn">High Bandwidth · Flicker Risk</span>
+        </h3>
+        <p class="compare-sub">Re-emits every cell per tick, couples widget state directly to ANSI writes, and drops raw-mode cleanup on unwind.</p>
+        <svg viewBox="0 0 540 240" role="img" aria-label="Naive TUI architecture showing widgets writing ANSI escapes directly to stdout without double buffering, scroll detection, or chunk-invariant input separation">
+          <title>Naive immediate-mode full-redraw terminal architecture</title>
+          <rect x="10" y="10" width="520" height="62" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="24" y="34" fill="var(--text)" font-family="var(--font-sans)" font-size="12.5" font-weight="700">Coupled Widget Loop (State + Layout + ANSI Strings)</text>
+          <text x="24" y="54" fill="var(--muted)" font-family="var(--font-mono)" font-size="10.5">Allocates per-frame buffers · No hit grid · No clip/opacity stacks</text>
+
+          <line x1="270" y1="72" x2="270" y2="100" stroke="var(--warn)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="284" y="90" fill="var(--warn)" font-family="var(--font-mono)" font-size="10" font-weight="700">Unbracketed full-screen clear + rewrite</text>
+
+          <rect x="10" y="102" width="520" height="72" rx="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.4"/>
+          <text x="24" y="126" fill="var(--warn)" font-family="var(--font-sans)" font-size="12.5" font-weight="700">Direct stdout Writes &amp; Unfiltered stdin Reads</text>
+          <text x="24" y="145" fill="var(--text)" font-family="var(--font-mono)" font-size="10.5">Redundant SGR escapes · Unsanitized untrusted text · No scroll regions</text>
+          <text x="24" y="162" fill="var(--muted)" font-family="var(--font-mono)" font-size="10">Capability replies leak into keystrokes · Tearing over SSH</text>
+
+          <line x1="270" y1="174" x2="270" y2="196" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <rect x="10" y="196" width="520" height="34" rx="6" fill="var(--bg)" stroke="var(--border)"/>
+          <text x="270" y="218" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">Terminal Emulator (Tearing, Broken Cooked Mode on Panic)</text>
+        </svg>
+        <ul class="compare-facts">
+          <li>Emits kilobytes of redundant ANSI sequences even when only a cursor or single row moved.</li>
+          <li>Exposes terminals to OSC/CSI escape injection when displaying untrusted text or URLs.</li>
+          <li>Forces applications into one monolithic widget tree with no reusable cell or WebAssembly core.</li>
+        </ul>
+      </div>
+
+      <div class="compare-col">
+        <h3>
+          <span>CellBlit Four-Layer Engine (v0.39.2)</span>
+          <span class="status-pill ok">0 Idle Bytes · DEC 2026 Sync</span>
+        </h3>
+        <p class="compare-sub">Separates double-buffered cells, zero-allocation diffing, DECSTBM scrolling, state-tracked ANSI, and panic-safe TTY ownership.</p>
+        <svg viewBox="0 0 540 240" role="img" aria-label="CellBlit architecture showing double-buffered OptimizedBuffer feeding Scroll Detector, BufferDiff, and AnsiWriter into native PTY, GPU export, or WebAssembly xterm.js">
+          <title>CellBlit Four-Layer Double-Buffered Diff Architecture</title>
+          <rect x="10" y="10" width="520" height="58" rx="8" fill="var(--layer-c-bg)" stroke="var(--layer-c)" stroke-width="1.4"/>
+          <text x="24" y="32" fill="var(--layer-c)" font-family="var(--font-sans)" font-size="12.5" font-weight="700">App / Retained Tree / Markdown / Surfaces (Adopt Any Layer)</text>
+          <text x="24" y="52" fill="var(--text)" font-family="var(--font-mono)" font-size="10.2">OptimizedBuffer · SurfaceStack · TextBuffer · fit_sanitized_text</text>
+
+          <line x1="145" y1="68" x2="145" y2="94" stroke="var(--layer-b)" stroke-width="1.5"/>
+          <line x1="395" y1="68" x2="395" y2="94" stroke="var(--layer-a)" stroke-width="1.5"/>
+
+          <rect x="10" y="94" width="260" height="78" rx="8" fill="var(--layer-b-bg)" stroke="var(--layer-b)" stroke-width="1.4"/>
+          <text x="24" y="116" fill="var(--layer-b)" font-family="var(--font-sans)" font-size="12" font-weight="700">Diff, Scroll &amp; Delta ANSI</text>
+          <text x="24" y="135" fill="var(--text)" font-family="var(--font-mono)" font-size="9.8">BufferDiff::compute_into (0 alloc)</text>
+          <text x="24" y="151" fill="var(--text)" font-family="var(--font-mono)" font-size="9.8">DECSTBM + AnsiWriter + DEC 2026</text>
+          <text x="24" y="165" fill="var(--ok)" font-family="var(--font-mono)" font-size="9.3">0 bytes on idle · &lt;= 8.33 ms target</text>
+
+          <rect x="282" y="94" width="248" height="78" rx="8" fill="var(--layer-a-bg)" stroke="var(--layer-a)" stroke-width="1.4"/>
+          <text x="296" y="116" fill="var(--layer-a)" font-family="var(--font-sans)" font-size="12" font-weight="700">Safe I/O, Graphics &amp; WASM</text>
+          <text x="296" y="135" fill="var(--text)" font-family="var(--font-mono)" font-size="9.8">RawModeGuard + ProbeFilter</text>
+          <text x="296" y="151" fill="var(--text)" font-family="var(--font-mono)" font-size="9.8">In-tree Kitty / Sixel / iTerm2</text>
+          <text x="296" y="165" fill="var(--ok)" font-family="var(--font-mono)" font-size="9.3">macOS · Linux · Win · wasm32</text>
+
+          <line x1="270" y1="172" x2="270" y2="196" stroke="var(--border-strong)" stroke-width="1.5"/>
+          <rect x="10" y="196" width="520" height="34" rx="6" fill="var(--bg)" stroke="var(--border)"/>
+          <text x="270" y="218" text-anchor="middle" fill="var(--muted)" font-family="var(--font-mono)" font-size="11">Native Terminal (POSIX/Win32) · Headless SVG / GPU Export · Browser xterm.js</text>
+        </svg>
+        <ul class="compare-facts">
+          <li>Emits zero bytes when cells match, coalesces dirty regions, and moves scrolled rows via DECSTBM.</li>
+          <li>Sanitizes untrusted text and OSC 8 URLs before width measurement and bounds clip/opacity stacks at 256.</li>
+          <li>Compiles the exact same Rust core natively (macOS, Linux, Windows) and to WebAssembly with zero CDN dependencies.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Filterable As-Built Module Ownership Matrix -->
+  <section id="ownership" class="section">
+    <div class="section-head">
+      <h2>4. Exact Module &amp; Responsibility Matrix (628 Library Files)</h2>
+      <p>
+        Filter by architecture layer or search by computer-science topic, Rust module, or Cargo feature.
+        File and line counts are measured directly from <code>src/</code> (excluding binary entrypoints).
+      </p>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="filter-pills" role="group" aria-label="Filter module matrix by layer">
+        <button type="button" class="btn" data-layer-filter="all" aria-pressed="true">All Layers (24)</button>
+        <button type="button" class="btn" data-layer-filter="A" aria-pressed="false">Layer A · Platform I/O (5)</button>
+        <button type="button" class="btn" data-layer-filter="B" aria-pressed="false">Layer B · Engine Core (6)</button>
+        <button type="button" class="btn" data-layer-filter="C" aria-pressed="false">Layer C · Composition (6)</button>
+        <button type="button" class="btn" data-layer-filter="D" aria-pressed="false">Layer D · Consumers (7)</button>
+      </div>
+      <label for="ownership-search" class="visually-hidden">Search modules and responsibilities</label>
+      <input id="ownership-search" class="search-input" type="search" placeholder="Search module, feature, or API…">
+    </div>
+
+    <div class="table-scroll responsive-stack" tabindex="0" role="region" aria-labelledby="ownership-caption">
+      <table>
+        <caption id="ownership-caption">As-Built Module Inventory and Single-Owner Boundaries Across All Four Layers (v0.39.2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Computer Science Concern</th>
+            <th scope="col">Layer</th>
+            <th scope="col">Source Module (Files / Lines)</th>
+            <th scope="col">Feature Gate &amp; Primary API</th>
+            <th scope="col">Why It Lives Here</th>
+          </tr>
+        </thead>
+        <tbody id="ownership-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: API Adoption Levels & Build Profile Selector -->
+  <section id="profiles" class="section">
+    <div class="section-head">
+      <h2>5. API Adoption Levels &amp; Cargo Build Profiles</h2>
+      <p>
+        Because lower layers never depend on upper layers, callers choose the exact level of abstraction and dependency footprint they need.
+        Select any build profile below to inspect its Cargo configuration, starter code, and dependency scope.
+      </p>
+    </div>
+
+    <div class="table-scroll responsive-stack identity-summary" tabindex="0" role="region" aria-labelledby="levels-caption">
+      <table>
+        <caption id="levels-caption">Five Independent Adoption Levels in CellBlit v0.39.2</caption>
+        <thead>
+          <tr>
+            <th scope="col">Adoption Level</th>
+            <th scope="col">Entrypoint Types</th>
+            <th scope="col">Best Fit</th>
+            <th scope="col">Required Layers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Headless Cell &amp; Report Drawing</th>
+            <td data-label="Entrypoint Types"><code>OptimizedBuffer</code>, <code>StageStrip</code>, <code>ResultCard</code></td>
+            <td data-label="Best Fit">CLI status summaries, snapshot testing, and SVG cell export with zero TTY raw mode.</td>
+            <td data-label="Required Layers"><span class="legend-chip b">Layer B</span></td>
+          </tr>
+          <tr>
+            <th scope="row">2. Direct or Threaded Renderer</th>
+            <td data-label="Entrypoint Types"><code>Renderer</code>, <code>ThreadedRenderer</code>, <code>TerminalLoop</code></td>
+            <td data-label="Best Fit">Custom immediate-mode TUIs, dashboards, and games needing full control over frame loops.</td>
+            <td data-label="Required Layers"><span class="legend-chip a">Layer A</span> <span class="legend-chip b">Layer B</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3. Multi-Layer Surface Compositor</th>
+            <td data-label="Entrypoint Types"><code>SurfaceStack</code>, <code>SplitPane</code>, <code>ScrollView</code>, <code>TextBuffer</code></td>
+            <td data-label="Best Fit">Editors, split workbenches, and alpha-blended overlays without adopting a widget framework.</td>
+            <td data-label="Required Layers"><span class="legend-chip a">A</span> <span class="legend-chip b">B</span> <span class="legend-chip c">C</span></td>
+          </tr>
+          <tr>
+            <th scope="row">4. Retained Component Tree</th>
+            <td data-label="Entrypoint Types"><code>CliRenderer</code>, 25 <code>Renderable</code> types, <code>MarkdownRenderer</code></td>
+            <td data-label="Best Fit">Full interactive terminal applications with focus routing, scrolling, rich docs, and media.</td>
+            <td data-label="Required Layers"><span class="legend-chip a">A</span> <span class="legend-chip b">B</span> <span class="legend-chip c">C</span> <span class="legend-chip d">D</span></td>
+          </tr>
+          <tr>
+            <th scope="row">5. Browser WebAssembly Host</th>
+            <td data-label="Entrypoint Types"><code>web/wasm-demo</code> + vendored <code>xterm.js 6.0.0</code></td>
+            <td data-label="Best Fit">Zero-CDN interactive documentation demos and browser previews running the real Rust engine.</td>
+            <td data-label="Required Layers"><span class="legend-chip b">B</span> <span class="legend-chip c">C</span> <span class="legend-chip d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-list" role="group" aria-label="Cargo build profiles">
+        <button type="button" class="profile-btn" data-profile="minimal" aria-pressed="false">
+          <div class="profile-head">
+            <span class="profile-name">Minimal Core (--no-default-features)</span>
+            <span class="status-pill ok">Smallest Footprint</span>
+          </div>
+          <div class="profile-note">Cell buffers, diff renderer, Unicode 17, rope editing, in-tree Kitty/Sixel encoder, and report cards with zero Markdown or media decoders.</div>
+        </button>
+
+        <button type="button" class="profile-btn" data-profile="default" aria-pressed="true">
+          <div class="profile-head">
+            <span class="profile-name">Default Profile (markdown)</span>
+            <span class="status-pill ok">Recommended Default</span>
+          </div>
+          <div class="profile-note">Minimal core plus streaming CommonMark and GFM Markdown (`pulldown-cmark` + `unicase`), tables, footnotes, and syntax highlighting.</div>
+        </button>
+
+        <button type="button" class="profile-btn" data-profile="media" aria-pressed="false">
+          <div class="profile-head">
+            <span class="profile-name">Media, Graphics &amp; Host Integration</span>
+            <span class="status-pill ok">Opt-In Feature Flags</span>
+          </div>
+          <div class="profile-note">Adds bounded image decoders, optional Kitty zlib compression, caller-supplied FFmpeg video, audio FFT, QR codes, clipboard, vt100 embed, and termctrl.</div>
+        </button>
+
+        <button type="button" class="profile-btn" data-profile="wasm" aria-pressed="false">
+          <div class="profile-head">
+            <span class="profile-name">Browser WebAssembly (wasm32-unknown-unknown)</span>
+            <span class="status-pill ok">Zero CDN · 762 KiB</span>
+          </div>
+          <div class="profile-note">Compiles the real Rust rendering and diff pipeline to a self-contained WASM module driving vendored xterm.js across four interactive scenes.</div>
+        </button>
+      </div>
+
+      <div class="profile-preview">
+        <h3 id="prof-title"></h3>
+        <p id="prof-rationale"></p>
+        <pre class="pre-box"><code id="prof-cargo"></code></pre>
+        <pre class="pre-box"><code id="prof-rust"></code></pre>
+        <div class="footnote-box" id="prof-deps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Verified Platform, Performance & Safety Matrix -->
+  <section id="verification" class="section">
+    <div class="section-head">
+      <h2>6. Verified Platform Support, Performance &amp; Safety Matrix (v0.39.2)</h2>
+      <p>
+        Every claim below is backed by runnable workspace tests, real pseudo-terminal suites, fuzz targets, and automated documentation gates.
+      </p>
+    </div>
+
+    <div class="table-scroll responsive-stack" tabindex="0" role="region" aria-labelledby="verification-caption">
+      <table>
+        <caption id="verification-caption">Cross-Platform Verification, Safety Controls, and Performance Budgets (v0.39.2)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Verification Domain</th>
+            <th scope="col">Layer</th>
+            <th scope="col">Status</th>
+            <th scope="col">Verified Evidence &amp; Operational Contract</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Desktop &amp; Server Native Targets</th>
+            <td data-label="Layer"><span class="legend-chip a">Layer A</span></td>
+            <td data-label="Status"><span class="status-pill ok">macOS · Linux · Windows</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Verified across macOS (<code>aarch64</code> / <code>x86_64</code>), Linux (<code>aarch64</code> / <code>x86_64</code> glibc and musl), and Windows (<code>aarch64</code> / <code>x86_64</code>) with Rust <code>1.100</code> (Edition <code>2024</code>).</td>
+          </tr>
+          <tr>
+            <th scope="row">WebAssembly Browser Target</th>
+            <td data-label="Layer"><span class="legend-chip d">Layer D</span></td>
+            <td data-label="Status"><span class="status-pill ok">wasm32 Verified</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Self-contained <code>780,190</code>-byte <code>demo.wasm</code> with vendored <code>@xterm/xterm 6.0.0</code>, zero external CDNs, verified across all 4 scenes, theme switching, and diff overlay.</td>
+          </tr>
+          <tr>
+            <th scope="row">Unit, Integration &amp; Snapshot Suites</th>
+            <td data-label="Layer"><span class="legend-chip b">Layer B</span></td>
+            <td data-label="Status"><span class="status-pill ok">5,300+ Tests · 91 Examples</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Covers cell math, zero-allocation diffing, Unicode 17 widths, streaming Markdown, retained widgets, WCAG AA themes, and <code>20</code> real-PTY <code>120×40</code> SVG showcase captures.</td>
+          </tr>
+          <tr>
+            <th scope="row">Real Pseudo-Terminal (PTY) End-to-End</th>
+            <td data-label="Layer"><span class="legend-chip a">Layer A</span></td>
+            <td data-label="Status"><span class="status-pill ok">PTY Suites Pass</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Spawns real PTY child processes to prove raw-mode restoration on exit, Ctrl+C, suspend, and panic, plus chunk-split escape parsing, mouse events, resize redraws, and golden visual output.</td>
+          </tr>
+          <tr>
+            <th scope="row">Input Fuzzing &amp; Regression Corpus</th>
+            <td data-label="Layer"><span class="legend-chip a">Layer A</span></td>
+            <td data-label="Status"><span class="status-pill ok">cargo-fuzz Ready</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Dedicated fuzz targets exercise arbitrary byte chunking across CSI, OSC, Kitty keyboard, SGR mouse, and bracketed paste decoders with deterministic replay corpora.</td>
+          </tr>
+          <tr>
+            <th scope="row">Frame-Time &amp; Memory Budgets</th>
+            <td data-label="Layer"><span class="legend-chip b">Layer B</span></td>
+            <td data-label="Status"><span class="status-pill ok">&lt;= 8.33 ms (120 fps)</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Interleaved Criterion micro-benchmarks and complete-frame regression budgets enforce idle, cursor-only, Unicode editing, scroll, full-damage, image churn, and resize latency targets with bounded stacks (<code>256</code>) and refcounted pools.</td>
+          </tr>
+          <tr>
+            <th scope="row">Security &amp; Unsafe-Code Quarantine</th>
+            <td data-label="Layer"><span class="legend-chip b">Layer B</span></td>
+            <td data-label="Status"><span class="status-pill ok">unsafe = deny / forbid</span></td>
+            <td data-label="Verified Evidence &amp; Operational Contract">Crate root enforces <code>unsafe_code = "deny"</code>; pure-safe modules enforce <code>#![forbid(unsafe_code)]</code>; OS FFI is isolated with explicit safety proofs. Untrusted text, titles, paste payloads, and OSC 8 URLs are sanitized and bounded.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <span>Tempext Corporation · Official Architecture Explainer Infographic (<code>cellblit v0.39.2</code> · Rust <code>1.100</code> · Edition <code>2024</code>)</span>
+    <span>Plain technical English · Standard CS terminology · Zero remote CDNs · Zero Google fonts · Offline self-contained HTML5</span>
+  </div>
+</footer>
+
+<!-- Native <dialog> Computer Science Glossary -->
+<dialog class="glossary-dialog" id="glossary-dialog" closedby="any" aria-labelledby="glossary-title">
+  <div class="dialog-head">
+    <h1 id="glossary-title" class="visually-hidden">Computer Science Term Glossary</h1>
+    <label for="glossary-search" class="visually-hidden">Filter glossary terms</label>
+    <input id="glossary-search" type="search" autofocus placeholder="Filter 16 CS terms (e.g. BufferDiff, DECSTBM, GraphemePool, LinkPolicy)…">
+    <button type="button" class="btn" id="glossary-close" style="min-height:26px; padding:2px 8px; font-size:11.5px;">Close</button>
+  </div>
+  <ul class="glossary-list" id="glossary-list"></ul>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  const NODES = {
+    "d-retained": {
+      layer: "Layer D", layerClass: "d", repo: "src/retained/ · src/framework/ · src/plugins/",
+      title: "CliRenderer, 25 Retained Renderables & Framework Adapters",
+      summary: "Optional application-grade retained UI layer built cleanly on top of the primitive renderer. Provides typed renderable trees, focus routing, scrollback queuing, framework adapters, and deterministic plugin slots without replacing direct cell drawing.",
+      cs: "Retained-Mode Scene Graph + Framework Adapter Traits",
+      owns: [
+        "CliRenderer and 25 built-in Renderable types (Box, Text, Input, Textarea, ScrollBox, Select, TabSelect, Slider, Code, Diff, Markdown, Image, Video, TerminalEmbed, QRCode, LineNumber, TextTable, AsciiFont, FrameBuffer).",
+        "FrameworkAdapter traits and bounded retained host documents for Leptos and Dioxus integration.",
+        "Deterministic SlotRegistry plugin hooks with captured hook error reporting."
+      ],
+      notOwns: [
+        "Raw ANSI escape encoding, terminal raw-mode OS syscalls, or mandatory application architecture lock-in."
+      ],
+      contract: "src/retained/ (199 files, 74,386 lines) · src/framework/ (21 files, 9,128 lines)\nsrc/plugins/ (3 files, 1,589 lines) · Built strictly atop Layer B and Layer C"
+    },
+    "d-content": {
+      layer: "Layer D", layerClass: "d", repo: "src/markdown/ · highlight/ · media · report/ · projection/",
+      title: "Streaming Markdown, Media Decoders, CLI Reports & WASM Host",
+      summary: "High-level cell-producing modules for rich documents, incremental syntax highlighting, bounded image/video/audio/QR media, WCAG AA CLI report cards, read-only semantic projection, and the zero-CDN WebAssembly browser demo.",
+      cs: "Document & Media Cell Producers + Read-Only Semantic Projection",
+      owns: [
+        "Streaming CommonMark + GFM renderer (pulldown-cmark) with kept prefix rows, tables, footnotes, syntax blocks, safe HTML subset, and pluggable math hooks.",
+        "Incremental tokenizers for Rust, Python, JS/TS, JSON, TOML, YAML, Markdown, shell, and diff with Theme palettes.",
+        "Opt-in dimension-bounded PNG/JPEG/GIF/WebP decoding, caller-supplied FFmpeg video, cpal + pure-Rust nanomp3 audio with radix-2 FFT, and QR code cells.",
+        "CLI StageStrip, ResultCard, WCAG AA ReportTheme presets (SVG + plain text export), read-only 4-zone semantic projection, and web/wasm-demo."
+      ],
+      notOwns: [
+        "Direct stdout writes or terminal lifecycle management; all output flows through OptimizedBuffer cells."
+      ],
+      contract: "markdown (default) · opt-in: image, video, audio, qrcode, anstyle\nweb/wasm-demo: 780,190-byte demo.wasm + vendored xterm.js 6.0.0 (zero CDN)"
+    },
+    "c-surface": {
+      layer: "Layer C", layerClass: "c", repo: "src/surface/ · src/animation/ · src/post/",
+      title: "Multi-Layer Compositor, Timelines & Post-Processing Effects",
+      summary: "Composites independent cell layers onto a target buffer with Porter-Duff alpha, normal, additive, and multiply blending, plus timeline easing and full-buffer color matrices and filters.",
+      cs: "2D Layer Compositor + Keyframe Animation Engine + Post-Process Filters",
+      owns: [
+        "SurfaceStack and CellLayer compositing (Alpha, Normal, Add, Multiply blend modes), SplitPane, and ScrollView.",
+        "Timeline, TimelineEngine, easing curves, and AnimatedProperty handles driven by injectable Clock values.",
+        "Color matrices, 8 filters, BloomEffect, and 6 stateful visual effects over Rgba f32 cells."
+      ],
+      notOwns: [
+        "Terminal ANSI encoding, OS signal handling, or application business logic."
+      ],
+      contract: "src/surface/ (6 files, 2,238 lines) · src/animation/ (6 files, 1,880 lines)\nsrc/post/ (8 files, 3,531 lines) · Default profile, zero external crates"
+    },
+    "c-text": {
+      layer: "Layer C", layerClass: "c", repo: "src/text/ · src/unicode/",
+      title: "Rope-Backed Text Editing, Wrapping & Unicode 17 Width Engine",
+      summary: "Provides O(log n) rope-backed editing with undo/redo, extmarks, wrapping, table column width allocation, and exact Unicode 17 grapheme clustering, CJK width modes, bidirectional reordering, and normalization.",
+      cs: "Rope Text Buffer + Line-Breaking & BiDi Unicode Engine",
+      owns: [
+        "TextBuffer, EditBuffer, EditorView, extmarks, undo/redo history, CodeView, TextNode, and responsive table width allocator.",
+        "Unicode 17 grapheme clustering, CJK/WcWidth/NoZwj display width profiles via immutable WidthProfile snapshots, UAX #9 BiDi reordering, and NFC/NFD normalization.",
+        "LF/CR/CRLF line-break semantics matching terminal expectations."
+      ],
+      notOwns: [
+        "Terminal raw-mode I/O or network document storage."
+      ],
+      contract: "src/text/ (65 files, 22,171 lines) · src/unicode/ (8 files, 3,264 lines)\nDeps: ropey (simd, cr_lines), unicode-{bidi,normalization,segmentation,width}"
+    },
+    "b-buffer": {
+      layer: "Layer B", layerClass: "b", repo: "src/buffer/ · src/cell/ · src/color/ · src/grapheme_pool/ · src/link.rs",
+      title: "OptimizedBuffer, Packed Cells & Bounded Interning Pools",
+      summary: "Owns the 2D cell grid, floating-point RGBA colors, scissor and opacity stacks capped at 256 levels, sanitize-before-fit text drawing, and refcounted grapheme and OSC 8 hyperlink pools.",
+      cs: "Double-Buffered 2D Framebuffer + Refcounted String Interning Pools",
+      owns: [
+        "OptimizedBuffer drawing primitives (box drawing, fill_rect, half-block pixel graphics, layout split_rect, read-back).",
+        "fit_sanitized_text_to_width and draw_text_fitted_sanitized with zero-allocation fast path for clean UTF-8.",
+        "Copy-optimized Cell with packed bits_eq comparison and Rgba (4 x f32) Porter-Duff blending.",
+        "GraphemePool (refcounted, soft/hard caps, zero-remapping compaction) and LinkPool with LinkPolicy URL scheme allowlist."
+      ],
+      notOwns: [
+        "Retained widget trees, Markdown parsers, media codecs, or OS terminal syscalls."
+      ],
+      contract: "src/buffer/ (27 files, 14,345 lines) · grapheme_pool + cell + color (22 files)\nStacks capped at 256 · Saturating/checked coordinates · unsafe_code = \"deny\""
+    },
+    "b-diff": {
+      layer: "Layer B", layerClass: "b", repo: "src/renderer/",
+      title: "Double-Buffered Diff Engine, DECSTBM Scroll & Threaded Presenter",
+      summary: "Compares front and back cell grids with zero steady-state heap allocations, detects vertical row moves to emit hardware scroll regions, maintains a hit-testing grid, and exports structured GPU damage frames.",
+      cs: "Double-Buffered Delta Differ + Hardware Scroll Optimizer + Worker Presenter",
+      owns: [
+        "Direct Renderer and ThreadedRenderer (dedicated I/O worker with bounded sync_channel(1) backpressure).",
+        "BufferDiff::compute_into reusing dirty-region storage across frames; emits 0 bytes when change_count == 0.",
+        "Unique-row hash matching for DECSTBM + SU/SD scroll optimization when plain diff exceeds row cost.",
+        "HitGrid pointer targeting, FrameBudget (120 fps <= 8.33 ms), and ANSI-free GpuFrameExport damage rectangles."
+      ],
+      notOwns: [
+        "Application state mutation or process-wide signal hijacking (signals remain opt-in)."
+      ],
+      contract: "src/renderer/ (48 files, 21,488 lines) · Alternate, primary, and split-footer modes\nZero steady-state diff allocations · Guaranteed SIGCONT full redraw recovery"
+    },
+    "b-ansi": {
+      layer: "Layer B", layerClass: "b", repo: "src/ansi/",
+      title: "State-Tracking Delta AnsiWriter",
+      summary: "Encodes coalesced dirty regions into minimal terminal escape streams by tracking cursor coordinates, active SGR attributes, color down-sampling, and active OSC 8 hyperlink IDs.",
+      cs: "Stateful Terminal Wire-Protocol Encoder",
+      owns: [
+        "Byte-cost cursor movement planning (choosing shortest relative vs absolute CSI positioning).",
+        "Delta SGR attribute and foreground/background emission with TrueColor, 256-color, and 16-color downgrade.",
+        "DEC 2026 synchronized output brackets (BSU/ESU) preventing mid-frame tearing.",
+        "Safe OSC 8 hyperlinks, OSC 9 notifications, OSC 52 clipboard, OSC 7501/7577 status, and control-byte-filtered window titles."
+      ],
+      notOwns: [
+        "OS file descriptors, input decoding, or retained layout math."
+      ],
+      contract: "src/ansi/ (18 files, 7,306 lines) · Targets stdout, memory buffers, or WASM\nEmits zero redundant SGR resets or repeated cursor moves"
+    },
+    "a-terminal": {
+      layer: "Layer A", layerClass: "a", repo: "src/terminal/",
+      title: "Cross-OS Raw Mode, Capabilities & Guaranteed Drop Restoration",
+      summary: "Manages terminal raw mode across Unix and Windows, queries emulator capabilities without blocking startup, owns opt-in signal flags, and restores terminal state on normal exit, error unwind, or panic.",
+      cs: "Platform Terminal Lifecycle Driver (RAII Guard + Capability Prober)",
+      owns: [
+        "RawModeGuard and Terminal across POSIX (termios/ioctl) and Windows (Win32 Console API).",
+        "Guaranteed restoration of cooked mode, alternate screen, mouse tracking, bracketed paste, Kitty keyboard mode, and cursor visibility on drop or panic hook.",
+        "Polite opt-in SIGWINCH and SIGTSTP/SIGCONT handlers that set only atomic flags.",
+        "TerminalLoop and CliTerminalLoop runtime drivers with alternate, primary, and split-footer screen modes."
+      ],
+      notOwns: [
+        "Application state, widget styling, or unguarded global signal overrides."
+      ],
+      contract: "src/terminal/ (51 files, 22,395 lines) · Isolated OS FFI with // SAFETY proofs\nVerified by real PTY exit, Ctrl+C, suspend, and panic restoration tests"
+    },
+    "a-input": {
+      layer: "Layer A", layerClass: "a", repo: "src/input/",
+      title: "Chunk-Invariant InputPump, ProbeFilter & Event Parsers",
+      summary: "Splits asynchronous capability replies from user input on a single stdin stream and decodes keys, Kitty CSI u, SGR mouse, and size-bounded bracketed pastes identically regardless of OS read chunk boundaries.",
+      cs: "Streaming Escape-Sequence Lexer & Demultiplexer",
+      owns: [
+        "InputPump with chunk-invariant ring buffering and LONE_ESC_DELAY disambiguation between Escape and partial CSI/SS3 sequences.",
+        "ProbeFilter extracting DA1, DECRPM, XTVERSION, OSC 10/11 color scheme, CSI 14t pixel size, and DEC 2031 replies before user parsing.",
+        "StdinParser, InputParser, MouseParser (SGR/X10), bounded bracketed paste recovery, FocusStack, ClickTracker, scroll acceleration, and keymaps."
+      ],
+      notOwns: [
+        "Rendering buffers or terminal output writes."
+      ],
+      contract: "src/input/ (39 files, 16,444 lines) · src/input/pump.rs enforces #![forbid(unsafe_code)]\nBacked by cargo-fuzz chunk-split escape parser regression corpus"
+    },
+    "a-graphics": {
+      layer: "Layer A", layerClass: "a", repo: "src/terminal/graphics/engine/ · src/clipboard/ · src/termctrl/",
+      title: "In-Tree Kitty / Sixel / iTerm2 Graphics, Clipboard & Control Socket",
+      summary: "Self-contained terminal graphics protocol encoder living in-tree with zero external graphics crate dependencies, paired with deadline-bounded host clipboard support and Unix-socket semantic snapshots.",
+      cs: "Inline Terminal Image Protocol Encoder + Host Clipboard & IPC Bridge",
+      owns: [
+        "In-tree Kitty direct, file/shared-memory, and Unicode placeholder encoding (with optional RFC-1950 kitty-zlib compression), iTerm2 inline images, and quantized Sixel output with tmux passthrough.",
+        "OSC 52 clipboard plus deadline-bounded local clipboard service across macOS, Linux (Wayland/WSLg/X11), and Windows (feature: host-clipboard).",
+        "Dependency-free newline-delimited JSON semantic snapshot server over Unix domain sockets (feature: termctrl)."
+      ],
+      notOwns: [
+        "External graphics helper binaries or unbounded image memory residency (enforced by MediaBudget)."
+      ],
+      contract: "src/terminal/graphics/ enforces #![forbid(unsafe_code)] · base64 + opt-in flate2 (zlib-rs)\nsrc/clipboard/ (6 files, 2,095 lines) · src/termctrl/ (4 files, 1,069 lines)"
+    }
+  };
+
+  const FLOWS = {
+    present: {
+      tabId: "flow-tab-present",
+      steps: [
+        { layer: "Layer D/C", cls: "c", crate: "App / CliRenderer / SurfaceStack", short: "Draw & Composite", title: "1. Caller draws primitives or composites layers", desc: "Application code, CliRenderer, or MarkdownRenderer draws cells into the back OptimizedBuffer. When multiple transparent layers are active, SurfaceStack blends them with Porter-Duff alpha, additive, or multiply modes.", input: "draw_text_fitted_sanitized / fill_rect / SurfaceStack", output: "Populated back OptimizedBuffer" },
+        { layer: "Layer B", cls: "b", crate: "src/renderer/ (BufferDiff)", short: "Zero-Alloc Diff", title: "2. BufferDiff compares front and back grids", desc: "Renderer calls BufferDiff::compute_into(front, back) reusing its dirty-region vector with zero steady-state allocations. Cell equality uses packed bit comparison (bits_eq).", input: "front & back OptimizedBuffer", output: "Coalesced DirtyRegions + change_count" },
+        { layer: "Layer B", cls: "b", crate: "src/renderer/", short: "Idle Short-Circuit", title: "3. Unchanged frames short-circuit with zero bytes", desc: "If change_count == 0 and no sideband update (title, cursor, or graphic) is pending, present() exits immediately without touching stdout.", input: "change_count == 0", output: "0 bytes written (no-op frame)" },
+        { layer: "Layer B", cls: "b", crate: "src/ansi/ (AnsiWriter)", short: "Delta SGR + Sync", title: "4. AnsiWriter encodes minimal delta escapes", desc: "AnsiWriter brackets the update in DEC 2026 synchronized output (BSU/ESU), chooses the lowest-byte cursor jump, and emits only changed SGR attributes, colors, and OSC 8 link transitions.", input: "DirtyRegions + Capabilities", output: "Minimal UTF-8 ANSI byte stream" },
+        { layer: "Layer A/B", cls: "a", crate: "Terminal / ThreadedRenderer", short: "Flush & Swap", title: "5. Output flushes atomically and buffers swap", desc: "Direct Renderer writes to stdout (or ThreadedRenderer hands the frame across a bounded sync_channel(1) worker), swaps front and back grids, and clears the next back buffer via GraphemePool.", input: "Synchronized ANSI bytes", output: "Tear-free frame + swapped front grid" }
+      ]
+    },
+    scroll: {
+      tabId: "flow-tab-scroll",
+      steps: [
+        { layer: "Layer C/D", cls: "c", crate: "ScrollView / ScrollBox", short: "Scroll Content", title: "1. Viewport shifts lines vertically", desc: "A user scrolls a log, Markdown document, or code editor by several lines, causing most rows inside the viewport to shift up or down by a uniform delta.", input: "Scroll offset delta != 0", output: "Shifted rows in back OptimizedBuffer" },
+        { layer: "Layer B", cls: "b", crate: "src/renderer/scroll.rs", short: "Hash Match Rows", title: "2. Scroll detector hashes unique rows into moved hunks", desc: "In alternate-screen mode, when a plain cell diff exceeds row-cost thresholds, the scroll detector hashes rows in front and back grids to identify contiguous moved bands.", input: "front & back row hashes", output: "Candidate DECSTBM scroll hunks" },
+        { layer: "Layer B", cls: "b", crate: "src/ansi/ (AnsiWriter)", short: "Emit DECSTBM", title: "3. AnsiWriter issues hardware scroll region commands", desc: "Instead of rewriting every shifted character cell over the wire, AnsiWriter emits DECSTBM top/bottom margins plus SU/SD scroll counts and resets margins cleanly.", input: "Validated scroll hunk (top, bottom, delta)", output: "Compact CSI r + CSI S/T sequence" },
+        { layer: "Layer B", cls: "b", crate: "src/renderer/", short: "Shift Front Grid", title: "4. Renderer mirrors the scroll on its front grid", desc: "The front buffer shifts the same rows in memory so its modeled screen matches what the terminal emulator just executed.", input: "Applied scroll delta", output: "Synchronized front cell model" },
+        { layer: "Layer B", cls: "b", crate: "BufferDiff + AnsiWriter", short: "Paint Edge Only", title: "5. BufferDiff paints only newly exposed edge rows", desc: "Subsequent diffing sees identical interior rows and writes only the newly uncovered top or bottom lines, cutting SSH and high-FPS bandwidth sharply.", input: "Shifted front vs back", output: "Minimal edge-row ANSI delta" }
+      ]
+    },
+    input: {
+      tabId: "flow-tab-input",
+      steps: [
+        { layer: "Layer A", cls: "a", crate: "OS TTY / PTY stdin", short: "Chunked Bytes", title: "1. OS delivers arbitrarily split stdin byte chunks", desc: "Over SSH or busy systems, a single CSI, OSC, or UTF-8 sequence can arrive split across multiple read() calls alongside asynchronous terminal query replies.", input: "Raw stdin byte chunk", output: "Fed into InputPump" },
+        { layer: "Layer A", cls: "a", crate: "src/input/pump.rs", short: "Chunk Buffer", title: "2. InputPump preserves chunk-boundary invariance", desc: "InputPump buffers incomplete prefixes and applies LONE_ESC_DELAY so a standalone Escape key resolves reliably without colliding with delayed CSI or SS3 bytes.", input: "Partial escape prefix + timer", output: "Complete framed sequences" },
+        { layer: "Layer A", cls: "a", crate: "src/input/ (ProbeFilter)", short: "Split Probes", title: "3. ProbeFilter extracts terminal capability replies", desc: "ProbeFilter intercepts DA1, DECRPM, XTVERSION, OSC 10/11 palette, CSI 14t pixel resolution, and DEC 2031 theme replies so protocol responses never leak as bogus keystrokes.", input: "Mixed stdin stream", output: "Capability updates + clean user bytes" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/ (Capabilities)", short: "Update Caps", title: "4. Capabilities state updates live at runtime", desc: "Detected support for TrueColor, Kitty keyboard, Kitty graphics, Sixel, DEC 2026 sync, OSC 8 links, and dark/light color scheme immediately informs AnsiWriter and graphics encoders.", input: "Parsed probe responses", output: "Updated Capabilities struct" },
+        { layer: "Layer A/D", cls: "d", crate: "StdinParser + MouseParser", short: "Typed Events", title: "5. Parsers deliver typed input events to caller", desc: "Remaining user bytes decode into KeyEvent (Kitty CSI u / Xterm), MouseEvent (SGR coordinates and buttons), size-bounded PasteEvent, Resize, or ColorScheme events.", input: "Clean user byte stream", output: "Typed Event stream to app loop" }
+      ]
+    },
+    safety: {
+      tabId: "flow-tab-safety",
+      steps: [
+        { layer: "Layer D", cls: "d", crate: "Untrusted External Data", short: "Raw Input Text", title: "1. Untrusted text, paste, or URL arrives", desc: "Log lines, Markdown links, pasted terminal text, or window titles may contain raw ESC, CSI, OSC, DCS, APC, or C0/C1 control sequences.", input: "Untrusted &str / URL / paste bytes", output: "Routed to boundary guards" },
+        { layer: "Layer B", cls: "b", crate: "src/buffer/ + src/projection/", short: "Sanitize First", title: "2. Sanitize-before-fit fast path strips escapes", desc: "fit_sanitized_text_to_width checks for C0 (< 0x20), DEL (0x7f), and C1 bytes in a zero-allocation fast path. When control bytes appear, escape sequences are stripped before width measurement.", input: "Untrusted text + max column width", output: "Clean borrowed or sanitized UTF-8" },
+        { layer: "Layer B", cls: "b", crate: "src/link.rs (LinkPolicy)", short: "Validate OSC 8", title: "3. LinkPolicy enforces URL scheme allowlists", desc: "LinkPool rejects disallowed URI schemes and strips control characters before interning a deduplicated OSC 8 link ID.", input: "Candidate hyperlink URI", output: "Validated LinkId or rejection" },
+        { layer: "Layer B", cls: "b", crate: "src/grapheme_pool/", short: "Bounded Intern", title: "4. GraphemePool interns multi-codepoint clusters", desc: "Extended graphemes and emoji sequences are measured with an immutable WidthProfile snapshot and stored in a refcounted pool with soft/hard entry caps and zero-remapping compaction.", input: "Clean grapheme cluster", output: "Bounded GraphemeId" },
+        { layer: "Layer B", cls: "b", crate: "OptimizedBuffer", short: "Bounded Write", title: "5. Scissor, opacity, and cell bounds clamp writes", desc: "Clip and opacity stacks are capped at 256 frames and coordinates use checked/saturating math so malformed layout data cannot panic or corrupt adjacent screen regions.", input: "Sanitized cells + stack limits", output: "Safe cell grid ready for diffing" }
+      ]
+    },
+    graphics: {
+      tabId: "flow-tab-graphics",
+      steps: [
+        { layer: "Layer D", cls: "d", crate: "src/image/ · src/video.rs", short: "Decode RGBA", title: "1. Image or video frame decodes under budget", desc: "Bounded PNG, JPEG, GIF, or WebP decoders (or caller-supplied FFmpeg frames) produce tightly packed RGBA pixels checked against per-viewport MediaBudget residency caps.", input: "Encoded image bytes or video frame", output: "Budget-checked RGBA buffer" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/ (Capabilities)", short: "Select Protocol", title: "2. Capabilities pick the richest supported transport", desc: "The renderer chooses Kitty direct/file/placeholder graphics, iTerm2 inline image, quantized Sixel, or Unicode half-block fallback based on detected terminal capabilities.", input: "Capabilities + placement rect", output: "Selected GraphicsProtocol" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/graphics/engine/", short: "In-Tree Encode", title: "3. In-tree encoder compresses and frames payload", desc: "Pure-Rust graphics code (#![forbid(unsafe_code)]) encodes base64 chunks, applies optional RFC-1950 zlib compression (kitty-zlib / o=z), or quantizes a Sixel palette with zero external graphics crates.", input: "RGBA pixels + target cells", output: "Chunked Kitty / Sixel / iTerm2 payload" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/graphics/engine/", short: "Multiplexer Wrap", title: "4. Optional tmux DCS passthrough wraps payload", desc: "When running inside tmux with passthrough configured, the encoder doubles inner ESC bytes and wraps frames in DCS tmux passthrough envelopes cleanly.", input: "Protocol payload + multiplexer state", output: "Multiplexer-safe escape sequence" },
+        { layer: "Layer B/A", cls: "b", crate: "Renderer + Terminal", short: "Synced Present", title: "5. Graphics flush in order with cell updates", desc: "Image placement commands flush inside the synchronized frame lifecycle so text borders, overlays, and inline graphics stay visually aligned.", input: "Ordered cell + graphic stream", output: "Aligned inline image on screen" }
+      ]
+    },
+    teardown: {
+      tabId: "flow-tab-teardown",
+      steps: [
+        { layer: "Layer A", cls: "a", crate: "OS Signal / Scope Exit / Panic", short: "Trigger Exit", title: "1. Normal return, signal, or panic unwind occurs", desc: "Whether the program exits cleanly, handles an opt-in SIGTSTP suspend flag, receives Ctrl+C, or unwinds from an unexpected panic, cleanup triggers automatically.", input: "Drop / panic hook / atomic signal flag", output: "Entered Terminal restoration sequence" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/ (Terminal)", short: "Disable Modes", title: "2. Terminal disables extended input protocols", desc: "Restoration pops the Kitty keyboard protocol stack, disables SGR/any-event mouse tracking, turns off bracketed paste, and resets focus reporting.", input: "Active mode tracking bitflags", output: "Mode-disable CSI sequences" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/ (Terminal)", short: "Restore Screen", title: "3. Alternate screen closes and cursor returns", desc: "When alternate screen or split-footer scrolling regions were active, restoration resets DECSTBM margins, leaves the alternate buffer, resets SGR, and shows the cursor.", input: "ScreenMode + cursor state", output: "Clean primary terminal state" },
+        { layer: "Layer A", cls: "a", crate: "src/terminal/ (RawModeGuard)", short: "Restore Cooked", title: "4. RawModeGuard restores OS termios or Win32 mode", desc: "The RAII guard restores the exact pre-launch POSIX termios struct or Windows console mode handles inside an isolated FFI boundary.", input: "Saved original termios / console mode", output: "Cooked shell mode restored" },
+        { layer: "Layer A", cls: "a", crate: "Real PTY Verification Suite", short: "Verified Clean", title: "5. Shell prompt resumes with zero stray artifacts", desc: "Real PTY end-to-end tests verify ordered stderr/stdout flushes and confirm cooked mode, cursor visibility, and Kitty keyboard stack integrity after exit, Ctrl+C, suspend, and panic.", input: "Child process termination", output: "Zero corrupted terminal sessions" }
+      ]
+    },
+    wasm: {
+      tabId: "flow-tab-wasm",
+      steps: [
+        { layer: "Layer D", cls: "d", crate: "web/index.html + xterm.js 6.0.0", short: "Browser Event", title: "1. Browser captures keyboard, mouse, or resize", desc: "Vendored @xterm/xterm 6.0.0 (zero external CDN) captures UTF-8 keystrokes, SGR mouse drags, wheel scrolls, and ResizeObserver viewport dimensions.", input: "xterm.js onData / ResizeObserver", output: "UTF-8 bytes + (cols, rows)" },
+        { layer: "Layer D", cls: "d", crate: "web/app.js -> WASM Memory", short: "Copy Input", title: "2. Host copies input bytes into WASM linear memory", desc: "app.js writes raw terminal input into the exported WebAssembly linear memory buffer and calls demo_submit_input and demo_tick(dt) on requestAnimationFrame.", input: "Uint8Array in WASM memory", output: "Parsed by Rust InputParser" },
+        { layer: "Layer C/D", cls: "c", crate: "web/wasm-demo (Rust Core)", short: "Update Scene", title: "3. Real Rust engine renders one of four scenes", desc: "The compiled CellBlit core updates the active scene (3D Phong, SurfaceStack glass, streaming Markdown, or harmonic telemetry), applies theme switching, and optionally draws the diff highlight overlay.", input: "Input events + dt_ms", output: "Back OptimizedBuffer cells" },
+        { layer: "Layer B", cls: "b", crate: "BufferDiff + AnsiWriter", short: "Compute ANSI", title: "4. BufferDiff and AnsiWriter produce delta bytes", desc: "The exact same Rust BufferDiff and AnsiWriter write minimal ANSI escape bytes into WASM linear memory and expose demo_ansi_ptr, demo_ansi_len, and live cell/byte counters.", input: "front vs back grid", output: "Delta ANSI bytes + telemetry stats" },
+        { layer: "Layer D", cls: "d", crate: "web/app.js -> xterm.js", short: "Paint Canvas", title: "5. xterm.js paints live ANSI diff in the browser", desc: "app.js decodes the delta byte range from WASM memory and passes it to term.write(), updating live Frame, Diff, ANSI byte, and FPS counters with zero server round-trips.", input: "UTF-8 ANSI diff view", output: "Interactive 60 fps browser terminal" }
+      ]
+    }
+  };
+
+  const OWNERSHIP_ROWS = [
+    { concern: "Cross-OS raw mode, capabilities & drop restoration", layer: "A", mod: "src/terminal/ (51 / 22,395)", api: "default · Terminal / RawModeGuard / TerminalLoop", why: "Isolates POSIX termios/ioctl and Win32 Console FFI with guaranteed cleanup on exit or panic." },
+    { concern: "In-tree Kitty, Sixel & iTerm2 graphics encoding", layer: "A", mod: "src/terminal/graphics/engine/ (in terminal/)", api: "default (+ kitty-zlib) · #![forbid(unsafe_code)]", why: "Keeps inline terminal graphics self-contained with zero external graphics crate dependencies." },
+    { concern: "Chunk-invariant input pump, probe split & parsers", layer: "A", mod: "src/input/ (39 / 16,444)", api: "default · InputPump / ProbeFilter / StdinParser", why: "Separates asynchronous terminal capability replies from user input cleanly across arbitrary OS read chunks." },
+    { concern: "OSC 52 & deadline-bounded local host clipboard", layer: "A", mod: "src/clipboard/ (6 / 2,095)", api: "host-clipboard · ClipboardService", why: "Unifies macOS, Linux (Wayland/WSLg/X11), and Windows clipboard reads/writes with strict deadlines." },
+    { concern: "Unix-socket semantic snapshot control server", layer: "A", mod: "src/termctrl/ (4 / 1,069)", api: "termctrl (Unix) · NDJSON snapshot protocol", why: "Provides dependency-free external inspection and semantic snapshots over local domain sockets." },
+    { concern: "Double-buffered 2D cell grid & sanitize-before-fit", layer: "B", mod: "src/buffer/ (27 / 14,345)", api: "default · OptimizedBuffer / fit_sanitized_text_to_width", why: "Owns bounded clip/opacity stacks (256), layout splits, and escape-safe text fitting." },
+    { concern: "Packed Cell & f32 RGBA color blending math", layer: "B", mod: "src/cell/ + src/color/ (13 / 4,532)", api: "default · Cell::bits_eq / Rgba / Porter-Duff", why: "Keeps per-cell equality fast while supporting accurate alpha compositing and 256/16-color quantization." },
+    { concern: "Refcounted grapheme interning & OSC 8 LinkPolicy", layer: "B", mod: "src/grapheme_pool/ + src/link* (13 / 5,571)", api: "default · GraphemePool / LinkPool / LinkPolicy", why: "Prevents unbounded memory growth and enforces URL scheme allowlists and control-byte rejection." },
+    { concern: "Zero-alloc diff engine, DECSTBM scroll & HitGrid", layer: "B", mod: "src/renderer/ (48 / 21,488)", api: "default · Renderer / ThreadedRenderer / BufferDiff / GpuFrameExport", why: "Decouples cell comparison, hardware scroll optimization, and backpressured worker output from app logic." },
+    { concern: "State-tracking minimal delta ANSI wire encoder", layer: "B", mod: "src/ansi/ (18 / 7,306)", api: "default · AnsiWriter / DEC 2026 / OSC 8,9,52,7501", why: "Tracks cursor and SGR state to emit minimal bytes and prevent mid-frame tearing." },
+    { concern: "Core errors, events, clock, style & media budgets", layer: "B", mod: "src/{style,event,error,clock,media_budget,slot}.rs (11 / 3,891)", api: "default (+ anstyle) · Style / Clock / MediaBudget / SlotMap", why: "Provides deterministic time injection, generational arenas, and shared memory caps across layers." },
+    { concern: "Multi-layer cell compositing, splits & scroll view", layer: "C", mod: "src/surface/ (6 / 2,238)", api: "default · SurfaceStack / CellLayer / SplitPane / ScrollView", why: "Lets callers composite overlapping transparent layers onto any OptimizedBuffer without a widget tree." },
+    { concern: "Rope-backed text editing, extmarks & tables", layer: "C", mod: "src/text/ (65 / 22,171)", api: "default · TextBuffer / EditBuffer / EditorView / CodeView", why: "Provides scalable O(log n) text editing, wrapping, undo/redo, and responsive column width allocation." },
+    { concern: "Unicode 17 graphemes, CJK widths, BiDi & NFC/NFD", layer: "C", mod: "src/unicode/ (8 / 3,264)", api: "default · WidthProfile / grapheme & bidi utilities", why: "Guarantees consistent terminal cell column widths across Unicode 17, WcWidth, and NoZwj profiles." },
+    { concern: "Incremental syntax tokenizers & theme palettes", layer: "C", mod: "src/highlight/ (29 / 10,713)", api: "default · Theme / fingerprint() / 9 languages", why: "Colors code blocks and editors without pulling heavy external parser runtimes." },
+    { concern: "Keyframe timelines & stateful color/bloom effects", layer: "C", mod: "src/animation/ + src/post/ (14 / 5,411)", api: "default · Timeline / BloomEffect / 8 filters", why: "Adds deterministic animation and post-processing cleanly above the cell grid." },
+    { concern: "Bounded ANSI-aware log console & plugin slots", layer: "C", mod: "src/console/ + src/plugins/ (6 / 2,874)", api: "default · LogConsole / SlotRegistry", why: "Supplies follow-pinned log rendering and deterministic framework-free extension hooks." },
+    { concern: "App-grade retained component tree & 25 widgets", layer: "D", mod: "src/retained/ (199 / 74,386)", api: "default (+ optional media) · CliRenderer / Renderable", why: "Offers a full retained UI API built strictly atop, never replacing, the primitive renderer." },
+    { concern: "Streaming CommonMark + GFM Markdown & HAST", layer: "D", mod: "src/markdown/ + src/hast/ (17 / 8,251)", api: "markdown (default) · MarkdownRenderer / HastNode", why: "Streams Markdown tables, code blocks, footnotes, and safe HTML with kept prefix rows." },
+    { concern: "Framework adapter traits & host document", layer: "D", mod: "src/framework/ (21 / 9,128)", api: "framework-leptos / framework-dioxus · FrameworkAdapter", why: "Bridges reactive UI frameworks onto the retained tree while keeping core dependencies minimal." },
+    { concern: "Bounded image & caller-FFmpeg video playback", layer: "D", mod: "src/image/ + src/video.rs (3 / 1,958)", api: "image / video · PNG, JPEG, GIF, WebP, FFmpeg bridge", why: "Keeps image decoders opt-in and bounds pixel residency before forwarding to in-tree terminal graphics." },
+    { concern: "Audio playback, WAV/MP3 decode & radix-2 FFT", layer: "D", mod: "src/audio/ (18 / 8,483)", api: "audio · cpal + pure-Rust nanomp3 + in-crate FFT", why: "Enables audio visualizations and sound playback strictly behind an opt-in Cargo feature." },
+    { concern: "CLI report cards, WCAG AA themes & QR codes", layer: "D", mod: "src/report/ + src/qrcode/ (4 / 1,385)", api: "default (+ qrcode) · StageStrip / ResultCard / ReportTheme", why: "Produces readable terminal summaries, SVG exports, and half-block QR codes for CLI tools." },
+    { concern: "Read-only 4-zone semantic projection & WASM demo", layer: "D", mod: "src/projection/ + web/wasm-demo (7 / 2,458 + WASM)", api: "default · SemanticNodeId / BLAKE3 / wasm32 demo", why: "Exposes deterministic read-only UI observation and browser-playable demos from the same Rust core." }
+  ];
+
+  const PROFILES = {
+    minimal: {
+      title: "Minimal Core (--no-default-features)",
+      rationale: "Best for embedded CLI tools, status renderers, and tight release binaries. Includes double-buffered cell rendering, BufferDiff, DECSTBM scrolling, AnsiWriter, Unicode 17, rope editing, SurfaceStack, in-tree Kitty/Sixel graphics, CLI report cards, and retained UI without Markdown or media decoder crates.",
+      cargo: `[dependencies]
+cellblit = { version = "0.39.2", default-features = false }`,
+      rust: `use cellblit::{OptimizedBuffer, Rgba, Style};
+
+let mut buf = OptimizedBuffer::new(80, 24);
+buf.draw_text_fitted_sanitized(
+    2, 1, "Renderer-first minimal core", 76,
+    Style::fg(Rgba::from_rgb_u8(94, 234, 212)),
+);`,
+      deps: "External crates: base64, bitflags, libc, ropey, tracing, unicode-bidi, unicode-normalization, unicode-segmentation, unicode-width. Zero Markdown, image, or audio crates."
+    },
+    default: {
+      title: "Default Profile (markdown feature enabled)",
+      rationale: "Recommended starting point for interactive terminal apps, documentation viewers, and developer workbenches. Adds incremental CommonMark + GFM Markdown rendering (tables, footnotes, syntax blocks, kept prefix rows) on top of the minimal core.",
+      cargo: `[dependencies]
+cellblit = "0.39.2"`,
+      rust: `use cellblit::markdown::{MarkdownOptions, MarkdownRenderer};
+use cellblit::OptimizedBuffer;
+
+let mut buf = OptimizedBuffer::new(100, 30);
+let mut md = MarkdownRenderer::new(MarkdownOptions::default());
+md.render_to_buffer("# Hello\\n\\n- Fast diff rendering\\n", &mut buf, 0, 0, 100, 30);`,
+      deps: "External crates: minimal core plus pulldown-cmark (default-features = false) and unicase. Zero native C/C++ build dependencies."
+    },
+    media: {
+      title: "Rich Media, Graphics Compression & Host Integration",
+      rationale: "Enable only the capabilities your workbench uses: bounded image decoders (PNG/JPEG/GIF/WebP + kitty-zlib), caller-supplied FFmpeg video, audio FFT (cpal + pure-Rust nanomp3), QR codes, deadline-bounded host clipboard, vt100 embedded terminal, anstyle interop, or Unix-socket termctrl.",
+      cargo: `[dependencies]
+cellblit = { version = "0.39.2", features = [
+    "image", "audio", "qrcode", "host-clipboard", "terminal-embed", "termctrl"
+] }`,
+      rust: `use cellblit::terminal::Capabilities;
+
+// Capabilities pick Kitty (with optional o=z zlib), iTerm2, Sixel,
+// or Unicode half-block fallback automatically at runtime.
+let caps = Capabilities::detect();`,
+      deps: "Optional crates enabled per flag: png, zune-jpeg, gif, image-webp, moxcms, flate2 (zlib-rs), cpal, nanomp3, qrcode, vt100, anstyle. Zero external graphics crates required for Kitty/Sixel encoding."
+    },
+    wasm: {
+      title: "Browser WebAssembly Bundle (wasm32-unknown-unknown)",
+      rationale: "Compiles the real CellBlit Rust rendering pipeline into a single 780,190-byte demo.wasm module streaming ANSI diffs into vendored @xterm/xterm 6.0.0 with zero external CDN requests and zero backend servers.",
+      cargo: `# Build the self-contained WebAssembly demo bundle:
+cargo build --manifest-path web/wasm-demo/Cargo.toml \\
+  --target wasm32-unknown-unknown --release`,
+      rust: `// Run locally with Python static file server (zero Node build step):
+// python3 -m http.server -d web 8080
+// Interactive scenes: 1) 3D Phong  2) SurfaceStack  3) Markdown  4) Telemetry`,
+      deps: "Runtime bundle: index.html, style.css, app.js, demo.wasm (762 KiB), .nojekyll, and vendored vendor/xterm/{xterm.js,xterm.css,LICENSE}. Zero external CDNs."
+    }
+  };
+
+  const GLOSSARY = [
+    { term: "OptimizedBuffer", cs: "2D Cell Framebuffer", def: "The core grid of styled terminal cells supporting scissor clipping, opacity stacks (capped at 256), layout splits, box drawing, half-block graphics, and sanitize-before-fit text drawing." },
+    { term: "BufferDiff", cs: "Zero-Allocation Frame Differ", def: "Compares front and back OptimizedBuffers using packed Cell::bits_eq checks, coalescing contiguous dirty regions while reusing storage so steady-state frames allocate zero heap bytes." },
+    { term: "DECSTBM Scroll Hunk", cs: "Hardware Scroll Region Optimization", def: "Hash-matches unique shifted rows between frames and emits CSI top;bottom r plus SU/SD scroll commands so the terminal moves interior lines in place while only edge rows repaint." },
+    { term: "DEC 2026 Synchronized Output", cs: "Atomic Frame Bracketing (BSU / ESU)", def: "Wraps frame diffs in Begin/End Synchronized Update escapes so supporting terminals paint the entire delta atomically with zero mid-frame tearing." },
+    { term: "AnsiWriter", cs: "State-Tracking Escape Encoder", def: "Tracks cursor position, active SGR attributes, color capabilities, and active OSC 8 link IDs to emit shortest-path cursor moves and omit redundant escape codes." },
+    { term: "GraphemePool", cs: "Refcounted Interning Arena", def: "Stores multi-codepoint Unicode grapheme clusters outside fixed-size cells with reference counts, configurable soft/hard caps, and zero-remapping compaction." },
+    { term: "LinkPolicy (OSC 8)", cs: "Hyperlink Security Allowlist", def: "Validates URI schemes and strips control bytes before LinkPool interns an OSC 8 hyperlink ID, blocking escape injection through untrusted links." },
+    { term: "SurfaceStack", cs: "Multi-Layer 2D Compositor", def: "Composites ordered CellLayers onto a target OptimizedBuffer using Porter-Duff Alpha, Normal, Add, or Multiply blending over Rgba f32 colors." },
+    { term: "ProbeFilter", cs: "Stdin Protocol Demultiplexer", def: "Intercepts terminal capability replies (DA1, DECRPM, XTVERSION, OSC 10/11, CSI 14t, DEC 2031) on stdin so responses update Capabilities without leaking into user keystrokes." },
+    { term: "LONE_ESC_DELAY", cs: "Escape Prefix Disambiguation Timer", def: "Short timeout inside InputPump distinguishing a standalone Escape key press from a split CSI or SS3 sequence arriving across multiple OS read chunks." },
+    { term: "RawModeGuard", cs: "RAII Terminal Restoration Guard", def: "Saves original POSIX termios or Windows console state on entry and guarantees cooked-mode, alternate-screen, mouse, paste, and cursor restoration on drop or panic." },
+    { term: "ThreadedRenderer", cs: "Backpressured Worker Presenter", def: "Moves ANSI encoding and stdout writes onto a dedicated worker thread connected by a bounded sync_channel(1) so slow terminals cannot stall application logic." },
+    { term: "GpuFrameExport", cs: "ANSI-Free Structured Damage Export", def: "Exports bounded damage rectangles and cell runs directly without ANSI serialization so native GPU presenters can render terminal frames cleanly." },
+    { term: "Sanitize-Before-Fit", cs: "Escape-Safe Column Measurement", def: "Scans untrusted UTF-8 in a zero-allocation fast path when clean, or strips ESC/CSI/OSC/DCS/APC/C0/C1 control sequences before measuring Unicode column widths." },
+    { term: "In-Tree Kitty / Sixel Encoder", cs: "Self-Contained Inline Graphics", def: "Pure-Rust (#![forbid(unsafe_code)]) encoder under src/terminal/graphics/engine/ supporting Kitty direct/file/placeholder (plus opt-in kitty-zlib), iTerm2, Sixel, and tmux passthrough." },
+    { term: "WidthProfile Snapshot", cs: "Immutable Unicode Width Configuration", def: "Consistent display-width rule set (Unicode 17, WcWidth, or NoZwj) shared across buffers, text wrapping, and GraphemePool so cursor math never disagrees." }
+  ];
+
+  // --- Blueprint Inspector ---
+  function selectNode(id) {
+    const info = NODES[id];
+    if (!info) return;
+    document.querySelectorAll(".arch-node").forEach(el => {
+      el.setAttribute("aria-pressed", String(el.dataset.node === id));
+    });
+    const chip = document.getElementById("ins-layer-chip");
+    chip.textContent = info.layer;
+    chip.className = "legend-chip " + info.layerClass;
+    document.getElementById("ins-repo-tag").textContent = info.repo;
+    document.getElementById("ins-title").textContent = info.title;
+    document.getElementById("ins-summary").textContent = info.summary;
+    document.getElementById("ins-cs").textContent = info.cs;
+    document.getElementById("ins-owns").innerHTML = info.owns.map(x => `<li>${esc(x)}</li>`).join("");
+    document.getElementById("ins-not").innerHTML = info.notOwns.map(x => `<li>${esc(x)}</li>`).join("");
+    document.getElementById("ins-contract").textContent = info.contract;
+  }
+
+  document.querySelectorAll(".arch-node").forEach(el => {
+    el.addEventListener("click", () => selectNode(el.dataset.node));
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        selectNode(el.dataset.node);
+      } else if (e.key === " ") {
+        e.preventDefault();
+      }
+    });
+    el.addEventListener("keyup", e => {
+      if (e.key === " ") {
+        selectNode(el.dataset.node);
+      }
+    });
+  });
+
+  // --- Runtime Data-Flow Tracer ---
+  let activeFlowKey = "present";
+  let activeStepIdx = 0;
+  let autoTimer = null;
+
+  function renderFlow() {
+    const flow = FLOWS[activeFlowKey];
+    const step = flow.steps[activeStepIdx];
+    const svg = document.getElementById("flow-svg");
+    const stepList = document.getElementById("flow-step-list");
+
+    document.getElementById("flow-tabpanel").setAttribute("aria-labelledby", flow.tabId);
+    document.getElementById("flow-counter").textContent = `Step ${activeStepIdx + 1} of ${flow.steps.length}`;
+
+    const layerColor = cls => `var(--layer-${cls})`;
+    const layerBg = cls => `var(--layer-${cls}-bg)`;
+
+    let svgMarkup = `<title>${esc(flow.steps[0].short)} to ${esc(flow.steps[4].short)} execution pipeline</title>`;
+    for (let i = 0; i < flow.steps.length; i++) {
+      const s = flow.steps[i];
+      const x = 10 + i * 194;
+      const isCur = i === activeStepIdx;
+      const col = layerColor(s.cls);
+      const fill = isCur ? layerBg(s.cls) : "var(--surface)";
+      const stroke = isCur ? col : "var(--border-strong)";
+      const sw = isCur ? "2.4" : "1.2";
+
+      if (i < flow.steps.length - 1) {
+        const ax1 = x + 178;
+        const ax2 = x + 194;
+        const aCol = i < activeStepIdx ? "var(--ok)" : "var(--border-strong)";
+        svgMarkup += `<line x1="${ax1}" y1="62" x2="${ax2 - 4}" y2="62" stroke="${aCol}" stroke-width="2"/>`;
+        svgMarkup += `<polygon points="${ax2 - 6},57 ${ax2},62 ${ax2 - 6},67" fill="${aCol}"/>`;
+      }
+
+      const crateLabel = s.crate.length > 29 ? s.crate.substring(0, 28) + "…" : s.crate;
+      svgMarkup += `
+        <g class="flow-svg-node" data-step="${i}" role="button" tabindex="0" style="cursor:pointer;">
+          <rect x="${x}" y="14" width="178" height="96" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+          <text x="${x + 12}" y="36" fill="${col}" font-family="var(--font-mono)" font-size="10.5" font-weight="700">STEP ${i + 1} · ${esc(s.layer.toUpperCase())}</text>
+          <text x="${x + 12}" y="60" fill="var(--text)" font-family="var(--font-sans)" font-size="12.5" font-weight="700">${esc(s.short)}</text>
+          <text x="${x + 12}" y="82" fill="var(--muted)" font-family="var(--font-mono)" font-size="8.6">${esc(crateLabel)}</text>
+          <text x="${x + 12}" y="99" fill="${isCur ? col : "var(--muted)"}" font-family="var(--font-mono)" font-size="9">${isCur ? "● Active step" : "Click to inspect"}</text>
+        </g>
+      `;
+    }
+    svg.innerHTML = svgMarkup;
+
+    svg.querySelectorAll(".flow-svg-node").forEach(g => {
+      g.addEventListener("click", () => {
+        stopAuto();
+        activeStepIdx = Number(g.dataset.step);
+        renderFlow();
+      });
+      g.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          stopAuto();
+          activeStepIdx = Number(g.dataset.step);
+          renderFlow();
+        } else if (e.key === " ") {
+          e.preventDefault();
+        }
+      });
+      g.addEventListener("keyup", e => {
+        if (e.key === " ") {
+          stopAuto();
+          activeStepIdx = Number(g.dataset.step);
+          renderFlow();
+        }
+      });
+    });
+
+    const chip = document.getElementById("flow-step-layer");
+    chip.textContent = step.layer;
+    chip.className = "legend-chip " + step.cls;
+    document.getElementById("flow-step-crate").textContent = step.crate;
+    document.getElementById("flow-step-title").textContent = step.title;
+    document.getElementById("flow-step-desc").textContent = step.desc;
+    document.getElementById("flow-step-in").textContent = step.input;
+    document.getElementById("flow-step-out").textContent = step.output;
+
+    stepList.innerHTML = flow.steps.map((s, idx) => `
+      <li>
+        <button type="button" class="step-list-btn" data-step="${idx}" ${idx === activeStepIdx ? 'aria-current="step"' : ""}>
+          <span class="step-num">0${idx + 1}</span>
+          <span class="legend-chip ${s.cls}">${esc(s.layer)}</span>
+          <span>${esc(s.short)}</span>
+        </button>
+      </li>
+    `).join("");
+
+    stepList.querySelectorAll(".step-list-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAuto();
+        activeStepIdx = Number(btn.dataset.step);
+        renderFlow();
+      });
+    });
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    const playBtn = document.getElementById("flow-play");
+    playBtn.setAttribute("aria-pressed", "false");
+    playBtn.textContent = "Auto-Step";
+  }
+
+  function selectFlow(key, scrollTab = true) {
+    stopAuto();
+    activeFlowKey = key;
+    activeStepIdx = 0;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const sel = btn.dataset.flow === key;
+      btn.setAttribute("aria-selected", String(sel));
+      btn.setAttribute("tabindex", sel ? "0" : "-1");
+      if (sel && scrollTab) {
+        try {
+          btn.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        } catch (_) {
+          btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+    });
+    renderFlow();
+  }
+
+  const flowTabs = Array.from(document.querySelectorAll(".tab-btn"));
+  flowTabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => selectFlow(tab.dataset.flow));
+    tab.addEventListener("keydown", e => {
+      let next = null;
+      if (e.key === "ArrowRight") next = flowTabs[(idx + 1) % flowTabs.length];
+      else if (e.key === "ArrowLeft") next = flowTabs[(idx - 1 + flowTabs.length) % flowTabs.length];
+      else if (e.key === "Home") next = flowTabs[0];
+      else if (e.key === "End") next = flowTabs[flowTabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        selectFlow(next.dataset.flow);
+      }
+    });
+  });
+
+  // Scroll-fade fallback when scroll-driven animations are unsupported
+  const tablistEl = document.querySelector(".tablist");
+  if (tablistEl && !CSS.supports("animation-timeline", "scroll()") && "IntersectionObserver" in window) {
+    const firstTab = tablistEl.firstElementChild;
+    const lastTab = tablistEl.lastElementChild;
+    if (firstTab && lastTab) {
+      const io = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.target === firstTab) tablistEl.classList.toggle("more-start", entry.intersectionRatio < 1);
+          if (entry.target === lastTab) tablistEl.classList.toggle("more-end", entry.intersectionRatio < 1);
+        }
+      }, { root: tablistEl, threshold: 1, rootMargin: "1px" });
+      io.observe(firstTab);
+      io.observe(lastTab);
+    }
+  }
+
+  document.getElementById("flow-prev").addEventListener("click", () => {
+    stopAuto();
+    const len = FLOWS[activeFlowKey].steps.length;
+    activeStepIdx = (activeStepIdx - 1 + len) % len;
+    renderFlow();
+  });
+
+  document.getElementById("flow-next").addEventListener("click", () => {
+    stopAuto();
+    const len = FLOWS[activeFlowKey].steps.length;
+    activeStepIdx = (activeStepIdx + 1) % len;
+    renderFlow();
+  });
+
+  document.getElementById("flow-play").addEventListener("click", () => {
+    if (autoTimer) {
+      stopAuto();
+      return;
+    }
+    const playBtn = document.getElementById("flow-play");
+    playBtn.setAttribute("aria-pressed", "true");
+    playBtn.textContent = "Stop Auto-Step";
+    autoTimer = setInterval(() => {
+      const len = FLOWS[activeFlowKey].steps.length;
+      activeStepIdx = (activeStepIdx + 1) % len;
+      renderFlow();
+    }, 1800);
+  });
+
+  // --- Module Ownership Matrix Filter ---
+  let ownershipLayer = "all";
+  const ownershipTbody = document.getElementById("ownership-tbody");
+  const ownershipSearch = document.getElementById("ownership-search");
+
+  function renderOwnership() {
+    const q = ownershipSearch.value.trim().toLowerCase();
+    const rows = OWNERSHIP_ROWS.filter(r => {
+      if (ownershipLayer !== "all" && r.layer !== ownershipLayer) return false;
+      if (!q) return true;
+      return r.concern.toLowerCase().includes(q)
+        || r.mod.toLowerCase().includes(q)
+        || r.api.toLowerCase().includes(q)
+        || r.why.toLowerCase().includes(q);
+    });
+    if (rows.length === 0) {
+      ownershipTbody.innerHTML = `<tr><td colspan="5" class="empty-state">No module rows match that filter. Clear the search box or select All Layers.</td></tr>`;
+      return;
+    }
+    const clsMap = { A: "a", B: "b", C: "c", D: "d" };
+    ownershipTbody.innerHTML = rows.map(r => `
+      <tr>
+        <th scope="row">${esc(r.concern)}</th>
+        <td data-label="Layer"><span class="legend-chip ${clsMap[r.layer]}">Layer ${esc(r.layer)}</span></td>
+        <td data-label="Source Module"><code>${esc(r.mod)}</code></td>
+        <td data-label="Feature &amp; API"><code>${esc(r.api)}</code></td>
+        <td data-label="Why It Lives Here">${esc(r.why)}</td>
+      </tr>
+    `).join("");
+  }
+
+  document.querySelectorAll("[data-layer-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ownershipLayer = btn.dataset.layerFilter;
+      document.querySelectorAll("[data-layer-filter]").forEach(b => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderOwnership();
+    });
+  });
+  ownershipSearch.addEventListener("input", renderOwnership);
+
+  // --- Build Profile Selector ---
+  function selectProfile(id) {
+    const p = PROFILES[id];
+    if (!p) return;
+    document.querySelectorAll(".profile-btn").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.profile === id));
+    });
+    document.getElementById("prof-title").textContent = p.title;
+    document.getElementById("prof-rationale").textContent = p.rationale;
+    document.getElementById("prof-cargo").textContent = p.cargo;
+    document.getElementById("prof-rust").textContent = p.rust;
+    document.getElementById("prof-deps").textContent = p.deps;
+  }
+
+  document.querySelectorAll(".profile-btn").forEach(btn => {
+    btn.addEventListener("click", () => selectProfile(btn.dataset.profile));
+  });
+
+  // --- Glossary <dialog> (native closedby="any" + pointer bounds fallback) ---
+  const glossaryDialog = document.getElementById("glossary-dialog");
+  const glossarySearch = document.getElementById("glossary-search");
+  const glossaryList = document.getElementById("glossary-list");
+
+  function renderGlossary(query = "") {
+    const q = query.trim().toLowerCase();
+    const items = GLOSSARY.filter(g =>
+      !q || g.term.toLowerCase().includes(q) || g.cs.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+    );
+    if (items.length === 0) {
+      glossaryList.innerHTML = `<li class="empty-state">No glossary terms match that query.</li>`;
+      return;
+    }
+    glossaryList.innerHTML = items.map(g => `
+      <li class="glossary-item">
+        <div><span class="glossary-term">${esc(g.term)}</span><span class="glossary-cs">${esc(g.cs)}</span></div>
+        <p class="glossary-def">${esc(g.def)}</p>
+      </li>
+    `).join("");
+  }
+
+  function openGlossary() {
+    glossarySearch.value = "";
+    renderGlossary("");
+    glossaryDialog.showModal();
+    glossarySearch.focus();
+  }
+
+  document.getElementById("glossary-btn").addEventListener("click", openGlossary);
+  document.getElementById("glossary-close").addEventListener("click", () => glossaryDialog.close());
+  glossarySearch.addEventListener("input", () => renderGlossary(glossarySearch.value));
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    glossaryDialog.addEventListener("pointerdown", e => { pressedOutside = isOutside(e, glossaryDialog); });
+    glossaryDialog.addEventListener("pointerup", e => {
+      if (pressedOutside && isOutside(e, glossaryDialog)) glossaryDialog.close();
+    });
+  }
+
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (glossaryDialog.open) glossaryDialog.close();
+      else openGlossary();
+    }
+  });
+
+  // --- Light / Dark Polarity Override (synced across tabs) ---
+  const SCHEME_KEY = "cellblit-infographic-scheme";
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const schemeBtn = document.getElementById("scheme-btn");
+  const schemeLbl = document.getElementById("scheme-label");
+
+  function isDark() {
+    if (metaScheme.content === "dark") return true;
+    if (metaScheme.content === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function syncSchemeLabel() {
+    schemeLbl.textContent = isDark() ? "Light" : "Dark";
+  }
+
+  schemeBtn.addEventListener("click", () => {
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const next = isDark() ? "light" : "dark";
+    try {
+      if ((next === "dark") === sysDark) {
+        localStorage.removeItem(SCHEME_KEY);
+        metaScheme.content = "light dark";
+      } else {
+        localStorage.setItem(SCHEME_KEY, next);
+        metaScheme.content = next;
+      }
+    } catch (_) {
+      metaScheme.content = next;
+    }
+    syncSchemeLabel();
+  });
+
+  window.addEventListener("storage", e => {
+    if (e.key === SCHEME_KEY) {
+      metaScheme.content = (e.newValue === "light" || e.newValue === "dark") ? e.newValue : "light dark";
+      syncSchemeLabel();
+    }
+  });
+  syncSchemeLabel();
+
+  // Boot default selections
+  selectNode("b-buffer");
+  selectFlow("present", false);
+  renderOwnership();
+  selectProfile("default");
+})();
+</script>
+</body>
+</html>

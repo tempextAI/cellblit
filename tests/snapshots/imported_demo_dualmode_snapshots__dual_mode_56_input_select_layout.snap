@@ -1,0 +1,439 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "initial_frame": [
+    "┌──────────────────────────────────────────────────────────────────────────────┐",
+    "│INPUT & SELECT LAYOUT DEMO                                                    │",
+    "└──────────────────────────────────────────────────────────────────────────────┘",
+    "┌──────────────────────────────────────────────────────────────────────────────┐",
+    "│┌───────────Color Selection───────────┐┌───────────Size Selection────────────┐│",
+    "││ ▶ Red                               ││ ▶ Small                             ││",
+    "││   A warm primary color             █││   Compact size (8px)               █││",
+    "││   Blue                              ││   Medium                            ││",
+    "││   A cool primary color              ││   Standard size (12px)              ││",
+    "││   Green                             ││   Large                             ││",
+    "││   A natural color                   ││   Big size (16px)                   ││",
+    "││                                     ││                                     ││",
+    "│└─────────────────────────────────────┘└─────────────────────────────────────┘│",
+    "└──────────────────────────────────────────────────────────────────────────────┘",
+    "┌──────────────────────────────────────────────────────────────────────────────┐",
+    "│Enter your text: in Red (Small)                                               │",
+    "│                                                                              │",
+    "│┌────────────────────────────────────────────────────────────────────────────┐│",
+    "││Type something here...                                                      ││",
+    "│└────────────────────────────────────────────────────────────────────────────┘│",
+    "└──────────────────────────────────────────────────────────────────────────────┘",
+    "┌──────────────────────────────────────────────────────────────────────────────┐",
+    "│TAB: focus next | SHIFT+TAB: focus prev | ARROWS/JK: navigate | ESC: quit     │",
+    "└──────────────────────────────────────────────────────────────────────────────┘"
+  ],
+  "non_space_cells": 1267,
+  "steps": [
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Red (Small)"
+      ],
+      "lists": [
+        "▶ Red, Blue, Green | bar row 1",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Red size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "start"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Green (Small)"
+      ],
+      "lists": [
+        "Blue, ▶ Green, Purple | bar row 2",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Green size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Down x2"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Up x3, wrapping to the last color"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Red (Small)"
+      ],
+      "lists": [
+        "▶ Red, Blue, Green | bar row 1",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Red size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Shift+Down, wrapping to the first color"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "k, wrapping to the last color"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Enter on the color list"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "color",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=color color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "h and i on the color list"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Tab to the size list"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Medium)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Small, ▶ Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Medium value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "j"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Shift+Down, wrapping to the first size"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=size color=Teal size=Extra Large value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Up, wrapping to the last size"
+    },
+    {
+      "cursor": "2,18",
+      "focus_seen": "input",
+      "input": "Type something here...",
+      "label": [
+        "Enter your text: in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Tab to the input"
+    },
+    {
+      "cursor": "9,18",
+      "focus_seen": "input",
+      "input": "Genesis",
+      "label": [
+        "Enter your text: \"Genesis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Genesis\" cursor=7 scroll=0 quit=false screen=80x24",
+      "step": "type Genesis"
+    },
+    {
+      "cursor": "11,18",
+      "focus_seen": "input",
+      "input": "Genesisjk",
+      "label": [
+        "Enter your text: \"Genesisjk\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Genesisjk\" cursor=9 scroll=0 quit=false screen=80x24",
+      "step": "j and k in the input"
+    },
+    {
+      "cursor": "9,18",
+      "focus_seen": "input",
+      "input": "Genesis",
+      "label": [
+        "Enter your text: \"Genesis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Genesis\" cursor=7 scroll=0 quit=false screen=80x24",
+      "step": "Backspace x2"
+    },
+    {
+      "cursor": "6,18",
+      "focus_seen": "input",
+      "input": "Geneis",
+      "label": [
+        "Enter your text: \"Geneis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Geneis\" cursor=4 scroll=0 quit=false screen=80x24",
+      "step": "Left x3, Delete"
+    },
+    {
+      "cursor": "6,18",
+      "focus_seen": "input",
+      "input": "Geneis",
+      "label": [
+        "Enter your text: \"Geneis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Geneis\" cursor=4 scroll=0 quit=false screen=80x24",
+      "step": "Up and Down in the input"
+    },
+    {
+      "cursor": "2,18",
+      "focus_seen": "input",
+      "input": "Geneis",
+      "label": [
+        "Enter your text: \"Geneis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Geneis\" cursor=0 scroll=0 quit=false screen=80x24",
+      "step": "Ctrl+A"
+    },
+    {
+      "cursor": "8,18",
+      "focus_seen": "input",
+      "input": "Geneis",
+      "label": [
+        "Enter your text: \"Geneis\" in Teal (Extra Large)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "Medium, Large, ▶ Extra Large | bar row 6"
+      ],
+      "state": "focus=input color=Teal size=Extra Large value=\"Geneis\" cursor=6 scroll=0 quit=false screen=80x24",
+      "step": "Ctrl+E"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "Geneis",
+      "label": [
+        "Enter your text: \"Geneis\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"Geneis\" cursor=6 scroll=0 quit=false screen=80x24",
+      "step": "Shift+Tab to the size list, Down"
+    },
+    {
+      "cursor": "62,19",
+      "focus_seen": "input",
+      "input": "ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsu",
+      "label": [
+        "Enter your text: \"Geneislorem ipsum dolor sit amet, lorem ipsum dolor sit",
+        "amet, lorem ipsum dolor sit amet, lorem ipsu\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=input color=Teal size=Small value=\"Geneislorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsu\" cursor=100 scroll=40 quit=false screen=80x24",
+      "step": "Tab, type 112 characters (100 are kept)"
+    },
+    {
+      "cursor": "78,25",
+      "focus_seen": "input",
+      "input": "sit amet, lorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsu",
+      "label": [
+        "Enter your text: \"Geneislorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsum dolor",
+        "sit amet, lorem ipsu\" in Teal (Small)"
+      ],
+      "lists": [
+        "Red, Blue, Green, Purple, Orange, ▶ Teal",
+        "▶ Small, Medium, Large, Extra Large"
+      ],
+      "state": "focus=input color=Teal size=Small value=\"Geneislorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsu\" cursor=100 scroll=24 quit=false screen=100x30",
+      "step": "resize to 100x30"
+    },
+    {
+      "cursor": "46,19",
+      "focus_seen": "input",
+      "input": "amet, lorem ipsum dolor sit amet, lorem ipsu",
+      "label": [
+        "Enter your text: \"Geneislorem ipsum dolor sit amet, lorem",
+        "ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem",
+        "ipsu\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 5",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=input color=Teal size=Small value=\"Geneislorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsum dolor sit amet, lorem ipsu\" cursor=100 scroll=56 quit=false screen=60x20",
+      "step": "resize to 60x20"
+    },
+    {
+      "cursor": "3,17",
+      "focus_seen": "input",
+      "input": "q",
+      "label": [
+        "Enter your text: \"q\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 5",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=input color=Teal size=Small value=\"q\" cursor=1 scroll=0 quit=false screen=60x20",
+      "step": "Ctrl+U, then q types into the input"
+    },
+    {
+      "cursor": "3,18",
+      "focus_seen": "input",
+      "input": "q",
+      "label": [
+        "Enter your text: \"q\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=input color=Teal size=Small value=\"q\" cursor=1 scroll=0 quit=false screen=80x24",
+      "step": "resize to the start size"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "q",
+      "label": [
+        "Enter your text: \"q\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"q\" cursor=1 scroll=0 quit=true screen=80x24",
+      "step": "Shift+Tab, q on the size list"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "q",
+      "label": [
+        "Enter your text: \"q\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"q\" cursor=1 scroll=0 quit=true screen=80x24",
+      "step": "Esc"
+    },
+    {
+      "cursor": "hidden",
+      "focus_seen": "size",
+      "input": "q",
+      "label": [
+        "Enter your text: \"q\" in Teal (Small)"
+      ],
+      "lists": [
+        "Purple, Orange, ▶ Teal | bar row 6",
+        "▶ Small, Medium, Large | bar row 1"
+      ],
+      "state": "focus=size color=Teal size=Small value=\"q\" cursor=1 scroll=0 quit=true screen=80x24",
+      "step": "Ctrl+C"
+    }
+  ]
+}

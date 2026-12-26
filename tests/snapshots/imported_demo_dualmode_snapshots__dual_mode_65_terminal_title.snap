@@ -1,0 +1,55 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 456,
+  "sample_rows": [
+    "02   Current terminal title: OpenTUI Test",
+    "04   Press Escape to quit.",
+    "06   Sample:     1/5  next timed change: none",
+    "07   Sent:       \\x1b]0;OpenTUI Test\\x1b\\  (18 bytes)",
+    "09   OSC 0 ; title ST  sets the icon name and window title (sent here)",
+    "10   OSC 2 ; title ST  sets the window title only; BEL may replace ST",
+    "12   Sanitized:  control characters are removed before the title is sent",
+    "13     raw:  Evil\\x1b[2JTitle\\x07Injected",
+    "14     sent: Evil[2JTitleInjected",
+    "15   Space or Right: next sample  Left: previous  q, Esc, Ctrl+C: quit"
+  ],
+  "steps": [
+    "start: size=80x24 sample=1/5 pending=Terminal Title Demo at 2000 ms wrote=\\x1b]0;OpenTUI Test\\x1b\\ title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "tick 1999 ms: size=80x24 sample=1/5 pending=Terminal Title Demo at 2000 ms wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "tick 2000 ms: size=80x24 sample=2/5 pending=Success! at 4000 ms wrote=\\x1b]0;Terminal Title Demo\\x1b\\ title=\"Terminal Title Demo\" shown=\"Terminal Title Demo\" shown_rows=1 agree=true",
+    "tick 4000 ms: size=80x24 sample=3/5 pending=none wrote=\\x1b]0;Success!\\x1b\\ title=\"Success!\" shown=\"Success!\" shown_rows=1 agree=true",
+    "right: size=80x24 sample=4/5 pending=none wrote=\\x1b]0;cellblit ✓\\x1b\\ title=\"cellblit ✓\" shown=\"cellblit ✓\" shown_rows=1 agree=true",
+    "space: size=80x24 sample=5/5 pending=none wrote=\\x1b]0;Evil[2JTitleInjected\\x1b\\ title=\"Evil[2JTitleInjected\" shown=\"Evil[2JTitleInjected\" shown_rows=1 agree=true",
+    "left: size=80x24 sample=4/5 pending=none wrote=\\x1b]0;cellblit ✓\\x1b\\ title=\"cellblit ✓\" shown=\"cellblit ✓\" shown_rows=1 agree=true",
+    "right: size=80x24 sample=5/5 pending=none wrote=\\x1b]0;Evil[2JTitleInjected\\x1b\\ title=\"Evil[2JTitleInjected\" shown=\"Evil[2JTitleInjected\" shown_rows=1 agree=true",
+    "right past the last sample: size=80x24 sample=1/5 pending=none wrote=\\x1b]0;OpenTUI Test\\x1b\\ title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "left at the first sample: size=80x24 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "tick 6000 ms: size=80x24 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "restart: size=80x24 sample=1/5 pending=Terminal Title Demo at 2000 ms wrote=\\x1b]0;OpenTUI Test\\x1b\\ title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "tick 1000 ms: size=80x24 sample=1/5 pending=Terminal Title Demo at 2000 ms wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "left at 1000 ms: size=80x24 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "tick 4000 ms: size=80x24 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "resize 40x10: size=40x10 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "resize 30x6: size=30x6 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=2 agree=true",
+    "resize back: size=80x24 sample=1/5 pending=none wrote=nothing title=\"OpenTUI Test\" shown=\"OpenTUI Test\" shown_rows=1 agree=true",
+    "quit: wrote=\\x1b]0;\\x1b\\ title=\"\""
+  ],
+  "title_entries": [
+    "OpenTUI Test | \\x1b]0;OpenTUI Test\\x1b\\ | 18 bytes | panel shows the same bytes: true",
+    "Terminal Title Demo | \\x1b]0;Terminal Title Demo\\x1b\\ | 25 bytes | panel shows the same bytes: true",
+    "Success! | \\x1b]0;Success!\\x1b\\ | 14 bytes | panel shows the same bytes: true",
+    "cellblit ✓ | \\x1b]0;cellblit ✓\\x1b\\ | 18 bytes | panel shows the same bytes: true",
+    "Evil\\x1b[2JTitle\\x07Injected | \\x1b]0;Evil[2JTitleInjected\\x1b\\ | 26 bytes | panel shows the same bytes: true"
+  ]
+}

@@ -1,0 +1,25 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "demo": "83_surface",
+  "frames": 1,
+  "image_id": 83,
+  "kitty_graphics": true,
+  "placeholders": 100,
+  "rect": {
+    "h": 5,
+    "w": 20,
+    "x": 4,
+    "y": 3
+  },
+  "sideband": {
+    "after_cells": 0,
+    "before_cells": 11144
+  },
+  "size": {
+    "h": 24,
+    "w": 80
+  }
+}

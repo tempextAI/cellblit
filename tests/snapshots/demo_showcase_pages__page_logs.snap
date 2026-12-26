@@ -1,0 +1,13 @@
+---
+source: tests/demo_showcase_pages.rs
+expression: page_signature(&json)
+---
+{
+  "content_hash": "f6eff72bfb857751",
+  "frames_rendered": 10,
+  "last_dirty_cells": 41,
+  "layout_mode": "Full",
+  "occupied_cells": 1216,
+  "section": "Logs",
+  "top_bar": "OpenTUIShowcaseLogs[Normal] Sidebar"
+}

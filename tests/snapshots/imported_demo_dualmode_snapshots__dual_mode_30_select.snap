@@ -1,0 +1,48 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "flow_samples": [
+    "start open   Theme: highlighted=System committed=System | Theme=System Font=Sans-serif Size=Medium",
+    "DOWN open   Theme: highlighted=Custom committed=System | Theme=System Font=Sans-serif Size=Medium",
+    "DOWN open   Theme: highlighted=Custom committed=System | Theme=System Font=Sans-serif Size=Medium",
+    "ENTER closed Theme: committed=Custom | Theme=Custom Font=Sans-serif Size=Medium",
+    "DOWN closed Theme: committed=Custom | Theme=Custom Font=Sans-serif Size=Medium",
+    "TAB closed Font: committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "ENTER open   Font: highlighted=Sans-serif committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "SHIFT+UP open   Font: highlighted=Monospace committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "UP open   Font: highlighted=Monospace committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "ESC closed Font: committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "ENTER open   Font: highlighted=Sans-serif committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "j open   Font: highlighted=Fira Code committed=Sans-serif | Theme=Custom Font=Sans-serif Size=Medium",
+    "ENTER closed Font: committed=Fira Code | Theme=Custom Font=Fira Code Size=Medium",
+    "ENTER open   Font: highlighted=Fira Code committed=Fira Code | Theme=Custom Font=Fira Code Size=Medium",
+    "ESC closed Font: committed=Fira Code | Theme=Custom Font=Fira Code Size=Medium",
+    "SHIFT+TAB closed Theme: committed=Custom | Theme=Custom Font=Fira Code Size=Medium",
+    "▶ Theme: ╭Custom──────────▼─╮",
+    "  Font: ╭Fira Code───────▼─╮",
+    "  Size: ╭Medium──────────▼─╮",
+    "  Closed (Theme focused):"
+  ],
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 334,
+  "sample_rows": [
+    "  Select Widgets",
+    "▶ Theme: ╭System──────────▼─╮",
+    "  Font: ╭Sans-serif──────▼─╮",
+    "  Size: ╭Medium──────────▼─╮",
+    "  Theme: ┌System──────────▲─┐",
+    "         │Dark              │",
+    "         │Light             │",
+    "         │System            │",
+    "         │Custom            │"
+  ]
+}

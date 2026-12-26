@@ -1,0 +1,32 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 198,
+  "region_samples": [
+    "modified: x=10 y=5 w=18 h=1",
+    "empty: none",
+    "all_added: x=0 y=0 w=18 h=1",
+    "all_removed: x=0 y=0 w=20 h=1"
+  ],
+  "sample_rows": [
+    " Buffer Diff Visualization",
+    " Changed cells: 50",
+    "          Modified text line"
+  ],
+  "scenario_markers": [
+    "modified: changed=50 regions=3 full_redraw=false",
+    "empty: changed=0 regions=0 full_redraw=false",
+    "all_added: changed=18 regions=1 full_redraw=false",
+    "all_removed: changed=20 regions=1 full_redraw=false"
+  ]
+}

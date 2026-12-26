@@ -1,0 +1,42 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "dirty_regions": [
+    "0,22 80x1"
+  ],
+  "frames_rendered": 1,
+  "hast_kinds": [
+    "Root",
+    "Heading",
+    "Text",
+    "Paragraph",
+    "Text",
+    "Emphasis",
+    "Text",
+    "Text",
+    "Paragraph",
+    "Text"
+  ],
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "non_space_cells": 215,
+  "on_change_observed": [
+    "1"
+  ],
+  "reactive_sequence": [
+    "0",
+    "1"
+  ],
+  "sample_rows": [
+    "# Live State",
+    "only its bound region, and the buffer diff does the rest.",
+    "ticks: 1"
+  ]
+}

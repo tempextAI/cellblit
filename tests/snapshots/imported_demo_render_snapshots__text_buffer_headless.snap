@@ -1,0 +1,31 @@
+---
+source: tests/imported_demo_render_snapshots.rs
+expression: extract_text_buffer_snapshot(&json)
+---
+{
+  "config": {
+    "max_frames": 1
+  },
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 90
+  },
+  "highlight_samples": [
+    "0,1:T|fg=#F6B93B|bg=#00000000",
+    "4,4:q|fg=#2ECC71|bg=#00000000",
+    "0,7:[|fg=#00CEC9|bg=#00000000",
+    "5,7:]|fg=#00CEC9|bg=#00000000",
+    "13,13:2|fg=#A29BFE|bg=#00000000",
+    "17,17:漢|fg=#FF6B6B|bg=#00000000",
+    "20,17: |fg=#FF6B6B|bg=#00000000"
+  ],
+  "non_space_cells": 346,
+  "sample_rows": [
+    "                                     TextBuffer Demo",
+    "Simple styled text:",
+    "Log message styling:",
+    "fn main() {",
+    "Wide characters: 漢 字  😀  emoji width demo"
+  ]
+}

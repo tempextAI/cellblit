@@ -1,0 +1,72 @@
+---
+source: tests/imported_demo_dualmode_snapshots.rs
+expression: "format!(\"{json:#}\")"
+---
+{
+  "box_positions": [
+    "project-card 5,6 40x8",
+    "docs-card 50,8 35x9",
+    "social-card 20,16 30x7"
+  ],
+  "config": {
+    "max_frames": 1
+  },
+  "drag_mode": "OFF",
+  "frames_rendered": 1,
+  "headless_size": {
+    "height": 24,
+    "width": 80
+  },
+  "inheritance_checks": [
+    "text=GitHub Repository at=15,10 first=1 last=1 after=none bold=false italic=false underline=true url=https://github.com/anomalyco/opentui",
+    "text=Official Website at=15,11 first=2 last=2 after=none bold=false italic=false underline=true url=https://opentui.com",
+    "text=MIT at=16,12 first=3 last=3 after=none bold=false italic=false underline=true url=https://github.com/anomalyco/opentui/blob/main/LICENSE",
+    "text=Quick Start at=54,13 first=4 last=4 after=none bold=true italic=false underline=false url=https://github.com/anomalyco/opentui#readme",
+    "text=Examples at=54,14 first=5 last=5 after=none bold=false italic=false underline=false url=https://github.com/anomalyco/opentui/tree/main/packages/examples/src",
+    "text=Known Issues at=54,15 first=6 last=6 after=none bold=false italic=false underline=false url=https://github.com/anomalyco/opentui/issues",
+    "text=Twitter / X at=22,20 first=7 last=7 after=none bold=false italic=false underline=false url=https://x.com/anomalyco",
+    "text=Discord Community at=22,21 first=8 last=8 after=none bold=false italic=false underline=false url=https://discord.gg/Fc8UPAeV"
+  ],
+  "link_entries": [
+    "id=1 | GitHub Repository | https://github.com/anomalyco/opentui | open_bytes=47",
+    "id=2 | Official Website | https://opentui.com | open_bytes=30",
+    "id=3 | MIT | https://github.com/anomalyco/opentui/blob/main/LICENSE | open_bytes=65",
+    "id=4 | Quick Start | https://github.com/anomalyco/opentui#readme | open_bytes=54",
+    "id=5 | Examples | https://github.com/anomalyco/opentui/tree/main/packages/examples/src | open_bytes=79",
+    "id=6 | Known Issues | https://github.com/anomalyco/opentui/issues | open_bytes=54",
+    "id=7 | Twitter / X | https://x.com/anomalyco | open_bytes=34",
+    "id=8 | Discord Community | https://discord.gg/Fc8UPAeV | open_bytes=38"
+  ],
+  "non_space_cells": 541,
+  "sample_rows": [
+    "  OpenTUI Interactive Link Demo",
+    "  Click the links to open them. Press d to toggle drag mode: OFF",
+    "  (Terminal must support OSC 8 hyperlinks)",
+    "     │ Source: GitHub Repository            │     │ 📚 Documentation",
+    "     ╰──────────────────────────────────────╯     │ • Quick Start",
+    "                    │ Twitter / X                │"
+  ],
+  "sequence_forms": [
+    "open: \\x1b]8;id=1;https://github.com/anomalyco/opentui\\x1b\\",
+    "close: \\x1b]8;;\\x1b\\"
+  ],
+  "unlinked_checks": [
+    "text=OpenTUI Interactive Link Demo at=2,1 first=none last=none after=none bold=true italic=false underline=false url=(none)",
+    "text=Click the links to open them. at=2,2 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=Press at=32,2 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=d at=38,2 first=none last=none after=none bold=true italic=false underline=false url=(none)",
+    "text=to toggle drag mode: at=40,2 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=OFF at=61,2 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=(Terminal must support OSC 8 hyperlinks) at=2,3 first=none last=none after=none bold=false italic=true underline=false url=(none)",
+    "text=♥ Project Info at=7,8 first=none last=none after=none bold=true italic=false underline=false url=(none)",
+    "text=Source: at=7,10 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=Web: at=7,11 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=License: at=7,12 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=📚 Documentation at=52,10 first=none last=none after=none bold=true italic=false underline=false url=(none)",
+    "text=Get started with: at=52,12 first=none last=none after=none bold=false italic=false underline=false url=(none)",
+    "text=•  at=52,13 first=none last=none after=4 bold=false italic=false underline=false url=(none)",
+    "text=•  at=52,14 first=none last=none after=5 bold=false italic=false underline=false url=(none)",
+    "text=•  at=52,15 first=none last=none after=6 bold=false italic=false underline=false url=(none)",
+    "text=👋 Connect at=22,18 first=none last=none after=none bold=true italic=false underline=false url=(none)"
+  ]
+}
